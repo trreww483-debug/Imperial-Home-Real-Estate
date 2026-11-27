@@ -53,7 +53,11 @@ export async function uploadProfileImage(formData: FormData) {
       data: { image: uploadResult.secure_url },
     });
 
+    revalidatePath("/admin/settings");
+    revalidatePath("/admin");
+    revalidatePath("/admin/staff");
     revalidatePath("/staff/profile");
+    revalidatePath("/staff");
     revalidatePath("/");
     revalidatePath("/about");
 
@@ -75,7 +79,11 @@ export async function removeProfileImage() {
     data: { image: null },
   });
 
+  revalidatePath("/admin/settings");
+  revalidatePath("/admin");
+  revalidatePath("/admin/staff");
   revalidatePath("/staff/profile");
+  revalidatePath("/staff");
   revalidatePath("/");
   revalidatePath("/about");
 

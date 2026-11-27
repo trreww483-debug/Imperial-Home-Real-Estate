@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth, signOut } from "@/lib/auth";
+import prisma from "@/lib/prisma";
 import { Sidebar } from "@/components/layout/sidebar";
 import {
   Building2,
@@ -30,9 +31,23 @@ export default async function StaffLayout({
     redirect("/login");
   }
 
+  const dbUser = session.user.id
+    ? await prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { name: true, email: true, image: true },
+      })
+    : null;
+
   return (
     <div className="h-screen w-full flex flex-col md:flex-row overflow-hidden bg-neutral-50">
-      <Sidebar role="STAFF" user={{ name: session.user.name, email: session.user.email }}>
+      <Sidebar
+        role="STAFF"
+        user={{
+          name: dbUser?.name || session.user.name,
+          email: dbUser?.email || session.user.email,
+          image: dbUser?.image,
+        }}
+      >
         <form
           action={async () => {
             "use server";

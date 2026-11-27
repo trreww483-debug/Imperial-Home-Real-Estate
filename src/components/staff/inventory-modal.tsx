@@ -32,13 +32,19 @@ import {
 import { InventoryRow } from "./inventory-table";
 import { ISLAMABAD_SECTORS } from "@/config/locations";
 
-/** Compress an image File to JPEG at given quality, max 1800px wide. */
-async function compressImage(file: File, quality = 0.85): Promise<File> {
+/** Compress an image File to JPEG at given quality, max 1600px wide (optimized for mobile memory & Vercel). */
+async function compressImage(file: File, quality = 0.78): Promise<File> {
+  // If file is already tiny (< 250KB) and JPEG/PNG, no need to re-encode
+  if (file.size < 250 * 1024 && (file.type === "image/jpeg" || file.type === "image/webp")) {
+    return file;
+  }
+
   return new Promise((resolve) => {
     const img = new (window as any).Image();
     const url = URL.createObjectURL(file);
     img.onload = () => {
-      const MAX = 1800;
+      URL.revokeObjectURL(url);
+      const MAX = 1600;
       let { width, height } = img;
       if (width > MAX || height > MAX) {
         const ratio = Math.min(MAX / width, MAX / height);
@@ -48,10 +54,16 @@ async function compressImage(file: File, quality = 0.85): Promise<File> {
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
-      canvas.getContext("2d")!.drawImage(img, 0, 0, width, height);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        return resolve(file);
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+
       canvas.toBlob(
         (blob) => {
-          URL.revokeObjectURL(url);
           if (!blob) return resolve(file);
           const name = file.name.replace(/\.[^.]+$/, ".jpg");
           resolve(new File([blob], name, { type: "image/jpeg" }));
@@ -104,6 +116,7 @@ export function InventoryModal({
   const [activeTab, setActiveTab] = useState<"main" | "more">(initialTab);
   const [images, setImages] = useState<string[]>(inventory?.images ?? []);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [priceInput, setPriceInput] = useState<string>(
@@ -141,43 +154,70 @@ export function InventoryModal({
     }
 
     setUploading(true);
+    setUploadProgress(`Processing ${toUpload.length} image(s)...`);
+    const errors: string[] = [];
+
     try {
-      const compressed = await Promise.all(toUpload.map((f) => compressImage(f)));
-      const results = await Promise.all(
-        compressed.map(async (file, i) => {
-          const rawFile = toUpload[i];
+      // Process and upload sequentially to prevent iOS mobile memory crashes and socket saturation
+      for (let i = 0; i < toUpload.length; i++) {
+        const rawFile = toUpload[i];
+        setUploadProgress(`Uploading ${i + 1} of ${toUpload.length}...`);
+
+        try {
+          const compressed = await compressImage(rawFile, 0.78);
           const fd = new FormData();
-          fd.append("file", file);
-          try {
-            const res = await fetch("/api/upload", { method: "POST", body: fd });
-            if (!res.ok) {
-              const text = await res.text();
-              let msg = "Upload failed";
-              try {
-                msg = JSON.parse(text).error || msg;
-              } catch {
-                msg = `Server Error (${res.status})`;
+          fd.append("file", compressed);
+
+          let uploadedUrl: string | null = null;
+          let attemptError: string | null = null;
+
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const res = await fetch("/api/upload", { method: "POST", body: fd });
+              if (!res.ok) {
+                const text = await res.text();
+                let msg = `Server Error (${res.status})`;
+                try {
+                  const parsed = JSON.parse(text);
+                  msg = parsed.error || msg;
+                } catch {
+                  if (res.status === 413) msg = "Image exceeds server limit (4.5MB)";
+                }
+                attemptError = msg;
+                if (res.status === 413 || res.status === 401 || res.status === 400) break;
+              } else {
+                const json = await res.json();
+                if (json.url) {
+                  uploadedUrl = json.url;
+                  attemptError = null;
+                  break;
+                } else {
+                  attemptError = json.error || "Upload failed";
+                }
               }
-              return { url: null, error: `[${rawFile.name}] ${msg}` };
+            } catch {
+              attemptError = "Network error";
+              if (attempt === 0) {
+                await new Promise((r) => setTimeout(r, 800));
+              }
             }
-            const json = await res.json();
-            return json.url
-              ? { url: json.url as string, error: null }
-              : { url: null, error: `[${rawFile.name}] ${json.error || "Failed"}` };
-          } catch {
-            return { url: null, error: `[${rawFile.name}] Network error` };
           }
-        })
-      );
 
-      const newUrls = results.filter((r) => r.url).map((r) => r.url as string);
-      const errors = results.filter((r) => r.error).map((r) => r.error as string);
+          if (uploadedUrl) {
+            setImages((prev) => [...prev, uploadedUrl]);
+          } else {
+            errors.push(`[${rawFile.name}] ${attemptError}`);
+          }
+        } catch {
+          errors.push(`[${rawFile.name}] Processing failed`);
+        }
+      }
 
-      if (newUrls.length > 0) setImages((prev) => [...prev, ...newUrls]);
       if (errors.length > 0) setErrorMsg(errors.join("  |  "));
       else setErrorMsg("");
     } finally {
       setUploading(false);
+      setUploadProgress("");
       e.target.value = "";
     }
   };
@@ -751,7 +791,7 @@ export function InventoryModal({
                 {uploading ? (
                   <div className="flex items-center gap-2 text-accent-600 font-bold">
                     <RefreshCw className="h-5 w-5 animate-spin" />
-                    <span>Compressing &amp; uploading high-res photos...</span>
+                    <span>{uploadProgress || "Compressing & uploading high-res photos..."}</span>
                   </div>
                 ) : (
                   <>

@@ -1,6 +1,9 @@
 import { getSiteSettings } from "@/app/actions/settings";
 import { SettingsForm } from "./settings-form";
-import { Settings, Globe, ShieldCheck } from "lucide-react";
+import { AdminProfileCard } from "@/components/admin/admin-profile-card";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
+import { Settings, Globe } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +12,17 @@ export const metadata = {
 };
 
 export default async function SettingsPage() {
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, session] = await Promise.all([
+    getSiteSettings(),
+    auth(),
+  ]);
+
+  const adminUser = session?.user?.id
+    ? await prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { id: true, name: true, email: true, image: true, role: true },
+      })
+    : null;
 
   return (
     <div className="space-y-6 w-full">
@@ -22,19 +35,23 @@ export default async function SettingsPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-extrabold text-primary-900 tracking-tight">
-                Global Website Settings
+                Settings &amp; Administration
               </h1>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent-50 text-accent-700 border border-accent-200">
                 <Globe className="h-3 w-3" /> Live Synced
               </span>
             </div>
             <p className="text-xs text-primary-500 mt-0.5">
-              Configure company contact information, physical office address, business operating hours, and social media channels.
+              Manage your administrator profile avatar and global company contact configurations.
             </p>
           </div>
         </div>
       </div>
 
+      {/* ── Administrator Profile & Photo Upload ─────────────────────── */}
+      <AdminProfileCard user={adminUser} />
+
+      {/* ── Global Website Configuration Form ───────────────────────── */}
       <SettingsForm initialData={siteSettings || {}} />
     </div>
   );

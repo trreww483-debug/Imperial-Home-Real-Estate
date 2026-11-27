@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { auth } from "@/lib/auth";
+import { auth, signOut } from "@/lib/auth";
+import prisma from "@/lib/prisma";
 import { 
   Building2, 
   Users, 
@@ -10,7 +11,6 @@ import {
   UserSquare2,
   Settings
 } from "lucide-react";
-import { signOut } from "@/lib/auth";
 import { Sidebar } from "@/components/layout/sidebar";
 
 export default async function AdminLayout({
@@ -28,9 +28,23 @@ export default async function AdminLayout({
     redirect("/staff");
   }
 
+  const dbUser = session.user.id
+    ? await prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { name: true, email: true, image: true },
+      })
+    : null;
+
   return (
     <div className="h-screen w-full flex flex-col md:flex-row overflow-hidden bg-neutral-50">
-      <Sidebar role="ADMIN" user={{ name: session.user.name, email: session.user.email }}>
+      <Sidebar
+        role="ADMIN"
+        user={{
+          name: dbUser?.name || session.user.name,
+          email: dbUser?.email || session.user.email,
+          image: dbUser?.image,
+        }}
+      >
         <form
           action={async () => {
             "use server";

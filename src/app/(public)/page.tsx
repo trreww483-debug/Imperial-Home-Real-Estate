@@ -11,6 +11,7 @@ import { HeroSlider } from "@/components/home/hero-slider";
 import { LatestProperties } from "@/components/home/latest-properties";
 import { TestimonialsSlider } from "@/components/home/testimonials-slider";
 import { ServicesShowcase } from "@/components/home/services-showcase";
+import { WhyChooseUsClover } from "@/components/shared/why-choose-us-clover";
 
 export const metadata: Metadata = {
   title: {
@@ -119,43 +120,9 @@ export default async function Home() {
               </p>
             </div>
 
-            {/* Right Grid (Clover design) */}
-            <div className="grid grid-cols-2 gap-1 p-1 bg-primary-100/50 rounded-3xl overflow-hidden shadow-lg border border-primary-100">
-              {/* Top Left */}
-              <div className="bg-primary-50 p-8 sm:p-10 flex flex-col items-center text-center rounded-br-[4rem] transition-colors hover:bg-primary-100">
-                <div className="h-14 w-14 bg-white rounded-2xl flex items-center justify-center shadow-sm text-accent-500 mb-6">
-                  <Shield className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-bold text-primary-900 mb-3">Trusted & Verified</h3>
-                <p className="text-primary-600 text-sm leading-relaxed">Every property listing is verified by our expert team. We ensure complete transparency.</p>
-              </div>
-
-              {/* Top Right */}
-              <div className="bg-white p-8 sm:p-10 flex flex-col items-center text-center rounded-bl-[4rem] transition-colors hover:bg-primary-50">
-                <div className="h-14 w-14 bg-primary-50 rounded-2xl flex items-center justify-center shadow-sm text-accent-500 mb-6 border border-primary-100">
-                  <Users className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-bold text-primary-900 mb-3">Expert Team</h3>
-                <p className="text-primary-600 text-sm leading-relaxed">Our experienced professionals provide personalized guidance for your investments.</p>
-              </div>
-
-              {/* Bottom Left */}
-              <div className="bg-white p-8 sm:p-10 flex flex-col items-center text-center rounded-tr-[4rem] transition-colors hover:bg-primary-50">
-                <div className="h-14 w-14 bg-primary-50 rounded-2xl flex items-center justify-center shadow-sm text-accent-500 mb-6 border border-primary-100">
-                  <TrendingUp className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-bold text-primary-900 mb-3">Market Insights</h3>
-                <p className="text-primary-600 text-sm leading-relaxed">Get access to real-time market data to make informed decisions with confidence.</p>
-              </div>
-
-              {/* Bottom Right */}
-              <div className="bg-primary-50 p-8 sm:p-10 flex flex-col items-center text-center rounded-tl-[4rem] transition-colors hover:bg-primary-100">
-                <div className="h-14 w-14 bg-white rounded-2xl flex items-center justify-center shadow-sm text-accent-500 mb-6">
-                  <HeartHandshake className="h-7 w-7" />
-                </div>
-                <h3 className="text-xl font-bold text-primary-900 mb-3">Client Satisfaction</h3>
-                <p className="text-primary-600 text-sm leading-relaxed">Commitment to quality, timeliness, and exceeding our clients' expectations.</p>
-              </div>
+            {/* Right Grid (Clover design matching reference) */}
+            <div className="w-full">
+              <WhyChooseUsClover />
             </div>
           </div>
         </div>

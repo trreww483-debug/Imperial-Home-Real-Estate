@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { v2 as cloudinary } from "cloudinary";
 
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
@@ -12,7 +15,15 @@ export async function POST(request: NextRequest) {
   try {
     const session = await auth();
     if (!session?.user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Unauthorized. Please sign in." }, { status: 401 });
+    }
+
+    if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+      console.error("Cloudinary credentials missing in environment variables");
+      return NextResponse.json(
+        { error: "Cloudinary credentials missing in server environment variables (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET)." },
+        { status: 500 }
+      );
     }
 
     const formData = await request.formData();
@@ -28,7 +39,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Only JPEG, PNG, WebP and GIF files are allowed." }, { status: 400 });
     }
 
-    // Max 10MB (client compresses before sending, so real-world will be much less)
+    // Max 10MB (client compresses before sending, so real-world will be < 500KB)
     if (file.size > 10 * 1024 * 1024) {
       return NextResponse.json({ error: "File size must be under 10MB." }, { status: 400 });
     }
@@ -49,8 +60,9 @@ export async function POST(request: NextRequest) {
     }) as any;
 
     return NextResponse.json({ url: uploadResult.secure_url });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Upload error:", error);
-    return NextResponse.json({ error: "Upload failed." }, { status: 500 });
+    const msg = error?.message || "Upload failed.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import prisma from "@/lib/prisma";
 import { aboutConfig } from "@/lib/about-config";
+import { WhyChooseUsClover } from "@/components/shared/why-choose-us-clover";
 import { Building2, MapPin, Star, Shield, ShieldCheck, Users, TrendingUp, HeartHandshake, Home, ArrowRight, MessageCircle, Briefcase, Quote } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -112,61 +113,7 @@ export default async function AboutPage() {
           
           {/* Professional 4-Quadrant Curved Container matching reference design */}
           <div className="max-w-2xl lg:max-w-3xl mx-auto">
-            <div className="bg-[#F4F4F5] rounded-[32px] sm:rounded-[36px] overflow-hidden shadow-lg border border-primary-100 grid grid-cols-1 sm:grid-cols-2">
-              
-              {/* Card 1: Trusted & Verified (Top-Left) */}
-              <div className="group p-8 sm:p-10 lg:p-12 flex flex-col items-center text-center bg-[#F4F4F5] relative transition-colors duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-black/[0.04] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <Shield className="w-6 h-6 text-primary-900 stroke-[1.75]" />
-                </div>
-                <h3 className="text-xl sm:text-[22px] font-bold text-primary-900 mb-3 tracking-tight">
-                  Trusted &amp; Verified
-                </h3>
-                <p className="text-sm sm:text-base text-primary-600 leading-relaxed max-w-[280px]">
-                  Every property listing is verified by our expert team. We ensure complete transparency.
-                </p>
-              </div>
-
-              {/* Card 2: Expert Team (Top-Right) */}
-              <div className="group p-8 sm:p-10 lg:p-12 flex flex-col items-center text-center bg-white sm:rounded-bl-[48px] shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] relative z-10 transition-colors duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-[#F4F4F5] shadow-inner border border-black/[0.04] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <Users className="w-6 h-6 text-primary-900 stroke-[1.75]" />
-                </div>
-                <h3 className="text-xl sm:text-[22px] font-bold text-primary-900 mb-3 tracking-tight">
-                  Expert Team
-                </h3>
-                <p className="text-sm sm:text-base text-primary-600 leading-relaxed max-w-[280px]">
-                  Our experienced professionals provide personalized guidance for your investments.
-                </p>
-              </div>
-
-              {/* Card 3: Market Insights (Bottom-Left) */}
-              <div className="group p-8 sm:p-10 lg:p-12 flex flex-col items-center text-center bg-[#F4F4F5] sm:bg-white sm:rounded-tr-[48px] sm:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] relative z-10 transition-colors duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-white sm:bg-[#F4F4F5] sm:shadow-inner border border-black/[0.04] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <TrendingUp className="w-6 h-6 text-primary-900 stroke-[1.75]" />
-                </div>
-                <h3 className="text-xl sm:text-[22px] font-bold text-primary-900 mb-3 tracking-tight">
-                  Market Insights
-                </h3>
-                <p className="text-sm sm:text-base text-primary-600 leading-relaxed max-w-[280px]">
-                  Get access to real-time market data to make informed decisions with confidence.
-                </p>
-              </div>
-
-              {/* Card 4: Client Satisfaction (Bottom-Right) */}
-              <div className="group p-8 sm:p-10 lg:p-12 flex flex-col items-center text-center bg-white sm:bg-[#F4F4F5] relative transition-colors duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-[#F4F4F5] sm:bg-white shadow-sm border border-black/[0.04] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <HeartHandshake className="w-6 h-6 text-primary-900 stroke-[1.75]" />
-                </div>
-                <h3 className="text-xl sm:text-[22px] font-bold text-primary-900 mb-3 tracking-tight">
-                  Client Satisfaction
-                </h3>
-                <p className="text-sm sm:text-base text-primary-600 leading-relaxed max-w-[280px]">
-                  Commitment to quality, timeliness, and exceeding our clients&apos; expectations.
-                </p>
-              </div>
-
-            </div>
+            <WhyChooseUsClover />
           </div>
         </div>
       </section>

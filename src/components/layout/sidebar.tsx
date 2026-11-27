@@ -26,6 +26,7 @@ type SidebarProps = {
   user: {
     name: string | null | undefined;
     email: string | null | undefined;
+    image?: string | null | undefined;
   };
   children?: React.ReactNode;
 };
@@ -123,11 +124,23 @@ export function Sidebar({ role, user, children }: SidebarProps) {
           </div>
         </Link>
 
-        {/* User Initial Avatar in Mobile Topbar */}
-        <div className="h-9 w-9 rounded-xl bg-accent-500 flex items-center justify-center shrink-0 shadow-sm border border-accent-400/30">
-          <span className="text-xs font-bold text-white">
-            {userInitial}
-          </span>
+        {/* User Initial / Avatar in Mobile Topbar */}
+        <div className="h-9 w-9 rounded-xl bg-accent-500 overflow-hidden relative shrink-0 shadow-sm border border-accent-400/30">
+          {user.image ? (
+            <Image
+              src={user.image}
+              alt={user.name || "User"}
+              fill
+              sizes="36px"
+              className="object-cover"
+            />
+          ) : (
+            <div className="h-full w-full flex items-center justify-center">
+              <span className="text-xs font-bold text-white">
+                {userInitial}
+              </span>
+            </div>
+          )}
         </div>
       </header>
 
@@ -246,10 +259,22 @@ export function Sidebar({ role, user, children }: SidebarProps) {
         {/* ── User Profile & Sign Out Footer ─────────────────────────────── */}
         <div className="p-3 border-t border-primary-800/80 bg-primary-950/60 space-y-2">
           <div className="flex items-center gap-2.5 px-2.5 py-2 bg-primary-800/40 rounded-xl border border-primary-700/30">
-            <div className="h-8 w-8 rounded-lg bg-accent-500 flex items-center justify-center shrink-0 shadow-inner">
-              <span className="text-xs font-bold text-white">
-                {userInitial}
-              </span>
+            <div className="h-8 w-8 rounded-lg bg-accent-500 overflow-hidden relative shrink-0 shadow-inner">
+              {user.image ? (
+                <Image
+                  src={user.image}
+                  alt={user.name || "User"}
+                  fill
+                  sizes="32px"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="h-full w-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-white">
+                    {userInitial}
+                  </span>
+                </div>
+              )}
             </div>
             <div className="overflow-hidden min-w-0 flex-1">
               <p className="text-xs font-bold text-white truncate">
