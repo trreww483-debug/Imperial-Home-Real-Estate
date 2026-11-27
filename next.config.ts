@@ -1,10 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  eslint: {
-    // Prevent ESLint warnings/errors from failing production builds on Vercel
-    ignoreDuringBuilds: true,
-  },
   images: {
     remotePatterns: [
       {
