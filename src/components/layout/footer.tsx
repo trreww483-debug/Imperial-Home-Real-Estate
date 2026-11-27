@@ -37,7 +37,7 @@ export function Footer({ siteSettings }: { siteSettings: any }) {
 
             <p className="text-sm text-slate-500 leading-relaxed max-w-sm">
               Islamabad&apos;s premier real estate consultancy and luxury brokerage.
-              Specializing in New Blue Area, E-7, F-6, F-7, F-8, and prime housing
+              Specializing in Rent &amp; Sale across New Blue Area, E-7, F-6, F-7, F-8, and prime housing
               developments.
             </p>
 
