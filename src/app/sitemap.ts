@@ -3,7 +3,7 @@ import prisma from "@/lib/prisma";
 import { services } from "@/config/services";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.imperialhome.com";
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "https://imperial-home-real-estate.vercel.app").replace(/\/$/, "");
 
   // Static marketing routes
   const staticRoutes: MetadataRoute.Sitemap = [

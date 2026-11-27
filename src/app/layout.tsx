@@ -13,10 +13,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "https://imperial-home-real-estate.vercel.app").replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.imperialhome.com"),
+  metadataBase: new URL(siteUrl),
   alternates: {
-    canonical: "https://www.imperialhome.com",
+    canonical: siteUrl,
   },
   title: {
     default: "Imperial Home Real Estate | Luxury Properties in Islamabad",
