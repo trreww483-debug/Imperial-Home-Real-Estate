@@ -89,7 +89,7 @@ export const services: ServiceConfig[] = [
       },
     ],
     propertyFilter: {
-      categories: ["HOUSE", "APARTMENT", "FARMHOUSE"],
+      categories: ["HOUSE", "UPPER_PORTION", "LOWER_PORTION", "APARTMENT", "FARMHOUSE"],
     },
   },
   {
@@ -260,7 +260,7 @@ export const services: ServiceConfig[] = [
       },
     ],
     propertyFilter: {
-      categories: ["HOUSE", "APARTMENT", "COMMERCIAL", "PLOT", "FARMHOUSE"],
+      categories: ["HOUSE", "UPPER_PORTION", "LOWER_PORTION", "APARTMENT", "COMMERCIAL", "PLOT", "FARMHOUSE"],
       orderBy: "newest",
     },
   },

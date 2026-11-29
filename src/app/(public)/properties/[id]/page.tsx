@@ -5,7 +5,7 @@ import { getWatermarkedUrl } from "@/lib/cloudinary";
 import { BedDouble, Bath, Square, MapPin, Tag, Calendar, User } from "lucide-react";
 import { WhatsAppLeadModal } from "@/components/property/whatsapp-lead-modal";
 import { ImageCarousel } from "@/components/property/image-carousel";
-import { formatAreaUnit } from "@/lib/utils";
+import { formatAreaUnit, formatCategory } from "@/lib/utils";
 
 import type { Metadata } from "next";
 
@@ -137,7 +137,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
               For {property.type}
             </span>
             <span className="inline-flex items-center rounded-full bg-neutral-200/50 backdrop-blur-sm border border-neutral-300 px-3 py-1 text-xs font-semibold text-primary-900 uppercase tracking-wider">
-              {property.category}
+              {formatCategory(property.category)}
             </span>
             {property.status !== "AVAILABLE" && (
               <span className="inline-flex items-center rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white uppercase tracking-wider">

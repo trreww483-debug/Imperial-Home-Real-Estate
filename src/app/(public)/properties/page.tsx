@@ -36,7 +36,7 @@ const searchParamsSchema = z.object({
   city: z.string().catch(""),
   sector: z.string().optional().catch(undefined),
   type: z.enum(["SALE", "RENT", "INVESTMENT"]).optional().catch(undefined),
-  category: z.enum(["HOUSE", "APARTMENT", "PLOT", "COMMERCIAL", "FARMHOUSE", "VILLA", "BUILDING", "SHOP"]).optional().catch(undefined),
+  category: z.enum(["HOUSE", "UPPER_PORTION", "LOWER_PORTION", "APARTMENT", "PLOT", "COMMERCIAL", "FARMHOUSE", "VILLA", "BUILDING", "SHOP"]).optional().catch(undefined),
   society: z.string().optional().catch(undefined),
   phase: z.string().optional().catch(undefined),
   bedrooms: z.coerce.number().int().nonnegative().optional().catch(undefined),

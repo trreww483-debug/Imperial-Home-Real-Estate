@@ -105,6 +105,8 @@ const PURPOSE_OPTIONS = [
 
 const PROPERTY_CATEGORIES = [
   { value: "HOUSE", label: "House" },
+  { value: "UPPER_PORTION", label: "Upper Portion" },
+  { value: "LOWER_PORTION", label: "Lower Portion" },
   { value: "APARTMENT", label: "Apartment" },
   { value: "PLOT", label: "Plot" },
   { value: "COMMERCIAL", label: "Commercial" },

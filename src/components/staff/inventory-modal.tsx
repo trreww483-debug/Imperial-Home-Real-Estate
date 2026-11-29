@@ -370,6 +370,8 @@ export function InventoryModal({
                     className={`${inputClass} cursor-pointer`}
                   >
                     <option value="HOUSE">House / Villa</option>
+                    <option value="UPPER_PORTION">Upper Portion</option>
+                    <option value="LOWER_PORTION">Lower Portion</option>
                     <option value="APARTMENT">Apartment / Flat</option>
                     <option value="PLOT">Residential Plot</option>
                     <option value="COMMERCIAL">Commercial Plot</option>

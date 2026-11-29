@@ -138,6 +138,8 @@ export function PropertyFilters() {
               set: setCategory,
               options: [
                 { value: "HOUSE", label: "House" },
+                { value: "UPPER_PORTION", label: "Upper Portion" },
+                { value: "LOWER_PORTION", label: "Lower Portion" },
                 { value: "APARTMENT", label: "Apartment" },
                 { value: "VILLA", label: "Villa" },
                 { value: "PLOT", label: "Plot" },

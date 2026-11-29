@@ -15,3 +15,19 @@ export function formatAreaUnit(unit?: string | null): string {
   return unit;
 }
 
+export function formatCategory(cat?: string | null): string {
+  if (!cat) return "House";
+  const c = cat.toUpperCase().trim();
+  if (c === "HOUSE") return "House";
+  if (c === "UPPER_PORTION") return "Upper Portion";
+  if (c === "LOWER_PORTION") return "Lower Portion";
+  if (c === "APARTMENT") return "Apartment";
+  if (c === "VILLA") return "Villa";
+  if (c === "PLOT") return "Plot";
+  if (c === "COMMERCIAL") return "Commercial";
+  if (c === "SHOP") return "Shop";
+  if (c === "FARMHOUSE") return "Farmhouse";
+  if (c === "BUILDING") return "Building";
+  return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
+}
+

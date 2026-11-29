@@ -29,6 +29,8 @@ enum PropertyListingType {
 
 enum PropertyCategory {
   HOUSE
+  UPPER_PORTION
+  LOWER_PORTION
   APARTMENT
   PLOT
   COMMERCIAL
