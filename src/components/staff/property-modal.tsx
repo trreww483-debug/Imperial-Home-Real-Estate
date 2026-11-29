@@ -526,10 +526,11 @@ export function PropertyModal({ isOpen, onClose, property, staffList }: Property
                   <select
                     name="areaUnit"
                     defaultValue={(property as any)?.areaUnit ?? "MARLA"}
-                    className="w-24 rounded-xl border border-neutral-200 bg-neutral-50 px-2 py-2.5 text-xs font-bold text-primary-900 focus:bg-white focus:ring-2 focus:ring-accent-500 outline-none cursor-pointer"
+                    className="w-28 rounded-xl border border-neutral-200 bg-neutral-50 px-2 py-2.5 text-xs font-bold text-primary-900 focus:bg-white focus:ring-2 focus:ring-accent-500 outline-none cursor-pointer"
                   >
                     <option value="MARLA">Marla</option>
                     <option value="KANAL">Kanal</option>
+                    <option value="SQYD">Sq. Yard</option>
                     <option value="SQFT">Sqft</option>
                   </select>
                 </div>

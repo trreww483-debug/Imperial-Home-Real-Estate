@@ -5,6 +5,7 @@ import { getWatermarkedUrl } from "@/lib/cloudinary";
 import { BedDouble, Bath, Square, MapPin, Tag, Calendar, User } from "lucide-react";
 import { WhatsAppLeadModal } from "@/components/property/whatsapp-lead-modal";
 import { ImageCarousel } from "@/components/property/image-carousel";
+import { formatAreaUnit } from "@/lib/utils";
 
 import type { Metadata } from "next";
 
@@ -204,7 +205,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
                       <span className="text-sm font-medium uppercase tracking-wider">Area</span>
                     </div>
                     <span className="text-2xl font-bold text-neutral-900">
-                      {property.area} <span className="text-base font-normal text-neutral-500">{property.areaUnit?.toLowerCase() || 'marla'}</span>
+                      {property.area} <span className="text-base font-normal text-neutral-500">{formatAreaUnit(property.areaUnit)}</span>
                     </span>
                   </div>
                 )}

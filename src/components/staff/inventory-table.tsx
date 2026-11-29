@@ -130,6 +130,7 @@ const LABEL_OPTIONS = [
 const AREA_UNITS = [
   { value: "MARLA", label: "Marla", short: "M" },
   { value: "KANAL", label: "Kanal", short: "K" },
+  { value: "SQYD", label: "Sq. Yard", short: "Yd" },
   { value: "SQFT", label: "Sqft", short: "Sq" },
 ];
 

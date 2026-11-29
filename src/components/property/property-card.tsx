@@ -4,6 +4,7 @@ import { BedDouble, Bath, Square, MapPin, Flame, Rocket, CheckCircle2, Circle } 
 
 import { getWatermarkedUrl } from "@/lib/cloudinary";
 import { ImageCarousel } from "./image-carousel";
+import { formatAreaUnit } from "@/lib/utils";
 
 interface PropertyCardProps {
   property: {
@@ -133,7 +134,7 @@ export function PropertyCard({ property, isSelected, onToggleSelect }: PropertyC
               <Square className="h-4 w-4" />
             </div>
             <span className="text-sm font-bold text-primary-900">
-              {property.area ? `${property.area} ${property.areaUnit?.toLowerCase() || 'marla'}` : "-"}
+              {property.area ? `${property.area} ${formatAreaUnit(property.areaUnit)}` : "-"}
             </span>
           </div>
         </div>
