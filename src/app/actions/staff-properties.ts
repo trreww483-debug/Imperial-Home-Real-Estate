@@ -49,7 +49,7 @@ const propertySchema = z.object({
     } catch {
       return [];
     }
-  }).pipe(z.array(z.string())),
+  }).pipe(z.array(z.string()).max(20, "Maximum 20 images allowed")),
 });
 
 const updatePropertySchema = propertySchema.extend({

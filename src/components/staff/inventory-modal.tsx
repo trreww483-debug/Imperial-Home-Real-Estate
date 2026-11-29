@@ -134,7 +134,7 @@ export function InventoryModal({
 
   if (!isOpen) return null;
 
-  const MAX_IMAGES = 10;
+  const MAX_IMAGES = 20;
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -804,7 +804,7 @@ export function InventoryModal({
                     <div className="text-center">
                       <p className="font-bold text-primary-900">
                         {images.length >= MAX_IMAGES
-                          ? "Maximum photo capacity reached (10/10)"
+                          ? `Maximum photo capacity reached (${MAX_IMAGES}/${MAX_IMAGES})`
                           : "Click to browse & upload inventory photos"}
                       </p>
                       <p className="text-[10px] text-primary-400 mt-0.5">

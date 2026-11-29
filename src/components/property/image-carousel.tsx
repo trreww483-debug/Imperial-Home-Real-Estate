@@ -90,21 +90,27 @@ export function ImageCarousel({ images, alt, hero = false, showArrows = false }:
         </>
       )}
 
-      {/* Dot indicators */}
+      {/* Dot indicators or counter */}
       {list.length > 1 && (
-        <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10">
-          {list.map((_, i) => (
-            <button
-              key={i}
-              onClick={(e) => goTo(e, i)}
-              className={`rounded-full transition-all ${
-                i === current
-                  ? "bg-white w-4 h-1.5"
-                  : "bg-white/50 w-1.5 h-1.5 hover:bg-white/80"
-              }`}
-              aria-label={`Go to image ${i + 1}`}
-            />
-          ))}
+        <div className="absolute bottom-2 left-0 right-0 flex justify-center items-center gap-1.5 z-10 px-4">
+          {list.length <= 8 ? (
+            list.map((_, i) => (
+              <button
+                key={i}
+                onClick={(e) => goTo(e, i)}
+                className={`rounded-full transition-all ${
+                  i === current
+                    ? "bg-white w-4 h-1.5"
+                    : "bg-white/50 w-1.5 h-1.5 hover:bg-white/80"
+                }`}
+                aria-label={`Go to image ${i + 1}`}
+              />
+            ))
+          ) : (
+            <div className="bg-black/50 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+              {current + 1} / {list.length}
+            </div>
+          )}
         </div>
       )}
 
