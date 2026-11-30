@@ -31,54 +31,8 @@ import {
 } from "@/app/actions/staff-inventory";
 import { InventoryRow } from "./inventory-table";
 import { ISLAMABAD_SECTORS } from "@/config/locations";
-
-/** Compress an image File to JPEG at given quality, max 1600px wide (optimized for mobile memory & Vercel). */
-async function compressImage(file: File, quality = 0.78): Promise<File> {
-  // If file is already tiny (< 250KB) and JPEG/PNG, no need to re-encode
-  if (file.size < 250 * 1024 && (file.type === "image/jpeg" || file.type === "image/webp")) {
-    return file;
-  }
-
-  return new Promise((resolve) => {
-    const img = new (window as any).Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      const MAX = 1600;
-      let { width, height } = img;
-      if (width > MAX || height > MAX) {
-        const ratio = Math.min(MAX / width, MAX / height);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        return resolve(file);
-      }
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(img, 0, 0, width, height);
-
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) return resolve(file);
-          const name = file.name.replace(/\.[^.]+$/, ".jpg");
-          resolve(new File([blob], name, { type: "image/jpeg" }));
-        },
-        "image/jpeg",
-        quality
-      );
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      resolve(file);
-    };
-    img.src = url;
-  });
-}
+import { uploadSingleImage, getUploadSignature } from "@/lib/client-upload";
+import { LocationSelector } from "@/components/location/location-selector";
 
 function formatPKRWords(amount: number): string {
   if (!amount || isNaN(amount) || amount <= 0) return "";
@@ -154,62 +108,34 @@ export function InventoryModal({
     }
 
     setUploading(true);
-    setUploadProgress(`Processing ${toUpload.length} image(s)...`);
+    setUploadProgress(`Preparing upload for ${toUpload.length} image(s)...`);
     const errors: string[] = [];
 
     try {
-      // Process and upload sequentially to prevent iOS mobile memory crashes and socket saturation
+      // 1. Obtain signed upload authorization (cached across items)
+      let signature;
+      try {
+        signature = await getUploadSignature();
+      } catch (authErr: any) {
+        setErrorMsg(authErr?.message || "Authentication error. Please refresh and log in.");
+        return;
+      }
+
+      // 2. Upload images sequentially with real-time progress feedback
       for (let i = 0; i < toUpload.length; i++) {
         const rawFile = toUpload[i];
-        setUploadProgress(`Uploading ${i + 1} of ${toUpload.length}...`);
+        setUploadProgress(`Uploading ${i + 1} of ${toUpload.length} (${rawFile.name})...`);
 
         try {
-          const compressed = await compressImage(rawFile, 0.78);
-          const fd = new FormData();
-          fd.append("file", compressed);
-
-          let uploadedUrl: string | null = null;
-          let attemptError: string | null = null;
-
-          for (let attempt = 0; attempt < 2; attempt++) {
-            try {
-              const res = await fetch("/api/upload", { method: "POST", body: fd });
-              if (!res.ok) {
-                const text = await res.text();
-                let msg = `Server Error (${res.status})`;
-                try {
-                  const parsed = JSON.parse(text);
-                  msg = parsed.error || msg;
-                } catch {
-                  if (res.status === 413) msg = "Image exceeds server limit (4.5MB)";
-                }
-                attemptError = msg;
-                if (res.status === 413 || res.status === 401 || res.status === 400) break;
-              } else {
-                const json = await res.json();
-                if (json.url) {
-                  uploadedUrl = json.url;
-                  attemptError = null;
-                  break;
-                } else {
-                  attemptError = json.error || "Upload failed";
-                }
-              }
-            } catch {
-              attemptError = "Network error";
-              if (attempt === 0) {
-                await new Promise((r) => setTimeout(r, 800));
-              }
-            }
-          }
-
-          if (uploadedUrl) {
-            setImages((prev) => [...prev, uploadedUrl]);
-          } else {
-            errors.push(`[${rawFile.name}] ${attemptError}`);
-          }
-        } catch {
-          errors.push(`[${rawFile.name}] Processing failed`);
+          const url = await uploadSingleImage(rawFile, signature, (pct) => {
+            setUploadProgress(
+              `Uploading ${i + 1} of ${toUpload.length} (${pct}%)...`
+            );
+          });
+          setImages((prev) => [...prev, url]);
+        } catch (uploadErr: any) {
+          console.error("Image upload failed for", rawFile.name, uploadErr);
+          errors.push(`[${rawFile.name}] ${uploadErr?.message || "Upload failed"}`);
         }
       }
 
@@ -430,58 +356,21 @@ export function InventoryModal({
               </div>
             </div>
 
-            {/* ── Section 2: Sector, Sub-sector/Block, Street & No ───────────── */}
+            {/* ── Section 2: Location & Address Fields ───────────── */}
             <div className="bg-white rounded-2xl border border-neutral-200 p-5 shadow-xs space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-neutral-100">
                 <MapPin className="h-4 w-4 text-accent-500" />
                 <h3 className="text-xs font-extrabold text-primary-900 uppercase tracking-wider">
-                  Location &amp; Address Fields (Islamabad Sectors)
+                  Location &amp; Address Fields
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                {/* Sector (F-6, F-7, F-8, F-10, F-11) */}
-                <div>
-                  <label className={labelClass}>Islamabad Sector *</label>
-                  <select
-                    name="sector"
-                    defaultValue={inventory?.sector ?? "F-7"}
-                    className={`${inputClass} cursor-pointer font-bold text-accent-700 bg-accent-50/50 border-accent-200`}
-                  >
-                    {ISLAMABAD_SECTORS.map((s) => (
-                      <option key={s} value={s}>
-                        Sector {s}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Sub-Sector / Block */}
-                <div>
-                  <label className={labelClass}>Sub-Sector / Block</label>
-                  <div className="relative">
-                    <Signpost className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-neutral-400" />
-                    <input
-                      name="block"
-                      defaultValue={(inventory as any)?.block ?? ""}
-                      placeholder="e.g. F-7/2 or Block B"
-                      className={`${inputClass} pl-9`}
-                    />
-                  </div>
-                </div>
-
-                {/* Society / Area */}
-                <div>
-                  <label className={labelClass}>City / Region</label>
-                  <input
-                    name="society"
-                    defaultValue={inventory?.society ?? "Islamabad"}
-                    className={`${inputClass} bg-neutral-100 font-semibold`}
-                    readOnly
-                  />
-                  <input type="hidden" name="phase" value="" />
-                </div>
-              </div>
+              <LocationSelector
+                initialCity={inventory?.city || "Islamabad"}
+                initialSociety={inventory?.society || "CDA Sectors"}
+                initialItem={inventory?.sector || inventory?.phase || (inventory as any)?.block || "F-7"}
+                initialSubsector={(inventory as any)?.subsector || ""}
+              />
 
               {/* Separate Street# and NO# fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
@@ -493,21 +382,21 @@ export function InventoryModal({
                     <input
                       name="street"
                       defaultValue={inventory?.street ?? inventory?.address ?? ""}
-                      placeholder="e.g. Street 14"
+                      placeholder="e.g. Street 15"
                       className={`${inputClass} pl-9`}
                     />
                   </div>
                 </div>
 
-                {/* NO# (Column 10) */}
+                {/* NO# (House / Plot# - Column 10) */}
                 <div>
-                  <label className={labelClass}>NO# (Plot / House / Unit No)</label>
+                  <label className={labelClass}>NO# (House / Plot Number)</label>
                   <div className="relative">
                     <Hash className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-neutral-400" />
                     <input
                       name="number"
-                      defaultValue={inventory?.number ?? inventory?.plotNo ?? ""}
-                      placeholder="e.g. 25-A or Plot 104"
+                      defaultValue={(inventory as any)?.number ?? (inventory as any)?.plotNo ?? ""}
+                      placeholder="e.g. House 4 or Plot 12B"
                       className={`${inputClass} pl-9`}
                     />
                   </div>

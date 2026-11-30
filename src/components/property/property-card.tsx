@@ -98,7 +98,7 @@ export function PropertyCard({ property, isSelected, onToggleSelect }: PropertyC
             <div className="flex items-center gap-1.5 text-xs text-primary-500 font-semibold uppercase tracking-wider mb-2">
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span className="line-clamp-1 text-[10px] leading-tight">
-                {[property.sector ? `Sector ${property.sector}` : null, property.phase, property.society, property.city].filter(Boolean).join(", ") || property.address}
+                {[(property as any).subsector, property.sector ? `Sector ${property.sector}` : null, property.phase, property.society, property.city].filter(Boolean).join(", ") || property.address}
               </span>
             </div>
             <h3 className="text-xl font-extrabold text-primary-950 line-clamp-1 group-hover:text-accent-600 transition-colors leading-tight">

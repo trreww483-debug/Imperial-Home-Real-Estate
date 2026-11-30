@@ -27,6 +27,7 @@ export type StaffInventoryInput = {
   society?: string | null;
   phase?: string | null;
   sector?: string | null;
+  subsector?: string | null;
   block?: string | null;
   type?: string | null;
   purpose?: string | null;
@@ -96,6 +97,7 @@ export async function createStaffInventory(formDataOrData: FormData | StaffInven
         society: (entries.society as string) || null,
         phase: (entries.phase as string) || null,
         sector: (entries.sector as string) || (entries.block as string) || null,
+        subsector: (entries.subsector as string) || null,
         block: (entries.block as string) || (entries.sector as string) || null,
         type: (entries.type as string) || (entries.purpose as string) || "SALE",
         purpose: (entries.purpose as string) || (entries.type as string) || "Sale",
@@ -127,6 +129,7 @@ export async function createStaffInventory(formDataOrData: FormData | StaffInven
         society: formDataOrData.society || null,
         phase: formDataOrData.phase || null,
         sector: formDataOrData.sector || formDataOrData.block || null,
+        subsector: formDataOrData.subsector || null,
         block: formDataOrData.block || formDataOrData.sector || null,
         type: formDataOrData.type || formDataOrData.purpose || "SALE",
         purpose: formDataOrData.purpose || formDataOrData.type || "Sale",
@@ -209,6 +212,7 @@ export async function updateStaffInventory(
         society: (entries.society as string) || null,
         phase: (entries.phase as string) || null,
         sector: (entries.sector as string) || (entries.block as string) || existing.sector,
+        subsector: (entries.subsector as string) !== undefined ? (entries.subsector as string) || null : existing.subsector,
         block: (entries.block as string) || (entries.sector as string) || existing.block,
         type: (entries.type as string) || (entries.purpose as string) || existing.type,
         purpose: (entries.purpose as string) || (entries.type as string) || existing.purpose,
@@ -240,6 +244,7 @@ export async function updateStaffInventory(
         society: formDataOrData.society !== undefined ? formDataOrData.society : existing.society,
         phase: formDataOrData.phase !== undefined ? formDataOrData.phase : existing.phase,
         sector: formDataOrData.sector !== undefined ? formDataOrData.sector : formDataOrData.block !== undefined ? formDataOrData.block : existing.sector,
+        subsector: formDataOrData.subsector !== undefined ? formDataOrData.subsector : existing.subsector,
         block: formDataOrData.block !== undefined ? formDataOrData.block : formDataOrData.sector !== undefined ? formDataOrData.sector : existing.block,
         type: formDataOrData.type || formDataOrData.purpose || existing.type,
         purpose: formDataOrData.purpose || formDataOrData.type || existing.purpose,

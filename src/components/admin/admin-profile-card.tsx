@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { uploadProfileImage, removeProfileImage } from "@/app/actions/profile";
+import { compressImage } from "@/lib/client-upload";
 import { Camera, Trash2, Loader2, CheckCircle2, ShieldCheck, AlertCircle } from "lucide-react";
 
 interface AdminProfileCardProps {
@@ -37,18 +38,14 @@ export function AdminProfileCard({ user }: AdminProfileCardProps) {
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      setErrorMessage("Image file size must be less than 5MB.");
-      return;
-    }
-
     setErrorMessage(null);
     setSuccessMessage(null);
     setIsUploading(true);
 
     try {
+      const compressed = await compressImage(file, 800, 0.8);
       const formData = new FormData();
-      formData.append("image", file);
+      formData.append("image", compressed);
 
       const result = await uploadProfileImage(formData);
       setIsUploading(false);

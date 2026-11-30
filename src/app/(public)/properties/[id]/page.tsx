@@ -151,7 +151,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
           <div className="mt-2 flex items-center gap-1.5 text-primary-600">
             <MapPin className="h-4 w-4 shrink-0" />
             <p className="text-sm font-medium">
-              {[property.sector ? `Sector ${property.sector}` : null, property.phase, property.society, property.city].filter(Boolean).join(", ") || property.address}
+              {[property.subsector, property.sector ? `Sector ${property.sector}` : null, property.phase, property.society, property.city].filter(Boolean).join(", ") || property.address}
             </p>
           </div>
         </div>

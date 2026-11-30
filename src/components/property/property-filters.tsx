@@ -12,12 +12,35 @@ export function PropertyFilters() {
 
   const [query,   setQuery]   = useState(searchParams.get("query")   || "");
   const [sector,  setSector]  = useState(searchParams.get("sector")  || "");
+  const [sectorsList, setSectorsList] = useState<string[]>([...ISLAMABAD_SECTORS]);
   const [type,    setType]    = useState(searchParams.get("type")    || "");
   const [category,setCategory]= useState(searchParams.get("category")|| "");
   const [minPrice,setMinPrice]= useState(searchParams.get("minPrice")|| "");
   const [maxPrice,setMaxPrice]= useState(searchParams.get("maxPrice")|| "");
   const [bedrooms,setBedrooms]= useState(searchParams.get("bedrooms")|| "");
   const [showPrice, setShowPrice] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/locations")
+      .then((res) => (res.ok ? res.json() : []))
+      .then((cities) => {
+        if (!Array.isArray(cities)) return;
+        const allItems: string[] = [];
+        for (const c of cities) {
+          for (const s of c.societies || []) {
+            for (const item of s.items || []) {
+              if (item.name && !allItems.includes(item.name)) {
+                allItems.push(item.name);
+              }
+            }
+          }
+        }
+        if (allItems.length > 0) {
+          setSectorsList((prev) => Array.from(new Set([...prev, ...allItems])));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     setQuery   (searchParams.get("query")   || "");
@@ -130,7 +153,7 @@ export function PropertyFilters() {
               label: "Sector",
               val: sector,
               set: setSector,
-              options: ISLAMABAD_SECTORS.map(s => ({ value: s, label: `Sector ${s}` }))
+              options: sectorsList.map(s => ({ value: s, label: s.startsWith("Sector") || s.startsWith("Phase") || s.startsWith("Block") ? s : `Sector ${s}` }))
             },
             {
               label: "Type",

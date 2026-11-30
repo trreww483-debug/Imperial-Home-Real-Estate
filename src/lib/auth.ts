@@ -33,6 +33,7 @@ declare module "@auth/core/jwt" {
 // ─── Auth.js Configuration ────────────────────────────────────────
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  trustHost: true,
   adapter: PrismaAdapter(prisma),
 
   // Use JWT strategy — required for Credentials provider

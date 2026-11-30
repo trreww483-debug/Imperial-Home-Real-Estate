@@ -32,6 +32,7 @@ const propertySchema = z.object({
   address: z.string().nullable().optional(),
   city: z.string().default("Islamabad"),
   sector: z.string().nullable().optional(),
+  subsector: z.string().nullable().optional(),
   bedrooms: intOrNull,
   bathrooms: intOrNull,
   area: numberOrNull,
@@ -64,7 +65,7 @@ export async function createProperty(data: FormData) {
 
     const finalAddress =
       parsedData.address ||
-      [parsedData.sector ? `Sector ${parsedData.sector}` : null, parsedData.phase, parsedData.society, parsedData.city || "Islamabad"].filter(Boolean).join(", ") ||
+      [parsedData.subsector, parsedData.sector ? `Sector ${parsedData.sector}` : null, parsedData.phase, parsedData.society, parsedData.city || "Islamabad"].filter(Boolean).join(", ") ||
       "Location on Request";
 
     const assignedToInput = (data.get("assignedToId") as string) || "";
@@ -113,7 +114,7 @@ export async function updateProperty(data: FormData) {
 
     const finalAddress =
       updateFields.address ||
-      [updateFields.sector ? `Sector ${updateFields.sector}` : null, updateFields.phase, updateFields.society, updateFields.city || "Islamabad"].filter(Boolean).join(", ") ||
+      [updateFields.subsector, updateFields.sector ? `Sector ${updateFields.sector}` : null, updateFields.phase, updateFields.society, updateFields.city || "Islamabad"].filter(Boolean).join(", ") ||
       existing.address ||
       "Location on Request";
 
