@@ -319,7 +319,7 @@ export function LocationsManager({ initialCities }: LocationsManagerProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full space-y-6">
       {/* ── Page Header & Seed Button ────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-neutral-200 shadow-xs">
         <div>
@@ -625,7 +625,7 @@ export function LocationsManager({ initialCities }: LocationsManagerProps) {
                       No items yet. Click &quot;Add {society.type}&quot; to add one.
                     </p>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3">
                       {society.items.map((item) => (
                         <div
                           key={item.id}

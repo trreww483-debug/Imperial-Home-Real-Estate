@@ -15,7 +15,7 @@ export default async function AdminLocationsPage() {
   const cities = await getLocationsHierarchy();
 
   return (
-    <div className="max-w-7xl mx-auto py-2">
+    <div className="w-full">
       <LocationsManager initialCities={cities as any} />
     </div>
   );
