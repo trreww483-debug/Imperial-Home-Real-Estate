@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "https://imperial-home-real-estate.vercel.app").replace(/\/$/, "");
+const siteUrl = siteConfig.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.imperialhome.com",
+    url: siteUrl,
     siteName: "Imperial Home Real Estate",
     title: "Imperial Home Real Estate | Luxury Properties in Islamabad",
     description:
@@ -75,9 +76,9 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
   "name": "Imperial Home Real Estate",
-  "url": "https://www.imperialhome.com",
-  "logo": "https://www.imperialhome.com/logo.png",
-  "image": "https://www.imperialhome.com/logo.png",
+  "url": siteUrl,
+  "logo": `${siteUrl}/logo.png`,
+  "image": `${siteUrl}/logo.png`,
   "description": "Islamabad's premier luxury real estate agency, specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11.",
   "telephone": "+92 333 2834151",
   "address": {

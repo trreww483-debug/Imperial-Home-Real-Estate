@@ -5,17 +5,18 @@ import prisma from "@/lib/prisma";
 import { aboutConfig } from "@/lib/about-config";
 import { WhyChooseUsClover } from "@/components/shared/why-choose-us-clover";
 import { Building2, MapPin, Star, Shield, ShieldCheck, Users, TrendingUp, HeartHandshake, Home, ArrowRight, MessageCircle, Briefcase, Quote } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About Us | Islamabad Luxury Real Estate",
   description: "Learn about Imperial Home Real Estate, our founder Mr. Abideen, and our specialized luxury property services in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
   alternates: {
-    canonical: "https://www.imperialhome.com/about",
+    canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
     title: "About Imperial Home Real Estate | Islamabad",
     description: "Learn about Imperial Home Real Estate, our founder Mr. Abideen, and our specialized luxury property services in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
-    url: "https://www.imperialhome.com/about",
+    url: `${siteConfig.url}/about`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Imperial Home Real Estate" }],
   },
   twitter: {

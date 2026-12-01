@@ -6,6 +6,7 @@ import { BedDouble, Bath, Square, MapPin, Tag, Calendar, User } from "lucide-rea
 import { WhatsAppLeadModal } from "@/components/property/whatsapp-lead-modal";
 import { ImageCarousel } from "@/components/property/image-carousel";
 import { formatAreaUnit, formatCategory } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 
 import type { Metadata } from "next";
 
@@ -26,18 +27,18 @@ export async function generateMetadata({ params }: PropertyPageProps): Promise<M
   const description = property.description 
     ? (property.description.substring(0, 155) + "...") 
     : `View this premium property located in ${locationStr} at Imperial Home Real Estate.`;
-  const mainImage = property.images.length > 0 ? getWatermarkedUrl(property.images[0]) : "https://www.imperialhome.com/logo.png";
+  const mainImage = property.images.length > 0 ? getWatermarkedUrl(property.images[0]) : `${siteConfig.url}/logo.png`;
     
   return {
     title: `${property.title} | ${locationStr}`,
     description,
     alternates: {
-      canonical: `https://www.imperialhome.com/properties/${id}`,
+      canonical: `${siteConfig.url}/properties/${id}`,
     },
     openGraph: {
       title: property.title,
       description,
-      url: `https://www.imperialhome.com/properties/${id}`,
+      url: `${siteConfig.url}/properties/${id}`,
       images: [{ url: mainImage, alt: property.title }],
     },
     twitter: {
@@ -86,7 +87,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
     "@type": "RealEstateListing",
     "name": property.title,
     "description": property.description || `Luxury property for ${property.type.toLowerCase()} in ${property.sector ? 'Sector ' + property.sector + ', ' : ''}${property.city}`,
-    "url": `https://www.imperialhome.com/properties/${property.id}`,
+    "url": `${siteConfig.url}/properties/${property.id}`,
     "image": property.images.map(img => getWatermarkedUrl(img)),
     "offers": {
       "@type": "Offer",

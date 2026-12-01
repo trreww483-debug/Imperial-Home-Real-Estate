@@ -1,6 +1,10 @@
 export const siteConfig = {
   name: "Imperial Home Real Estate",
-  url: "https://www.imperialhome.com",
+  url: (
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.AUTH_URL ||
+    "https://imperialhomerealestate.com"
+  ).replace(/\/$/, ""),
   description: "Your trusted partner in finding the perfect property in Pakistan.",
   contact: {
     phone: "+92 333 2834151",

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import prisma from "@/lib/prisma";
 import { services } from "@/config/services";
+import { siteConfig } from "@/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "https://imperial-home-real-estate.vercel.app").replace(/\/$/, "");
+  const baseUrl = siteConfig.url;
 
   // Static marketing routes
   const staticRoutes: MetadataRoute.Sitemap = [

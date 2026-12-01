@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import prisma from "@/lib/prisma";
 import { PropertyCard } from "@/components/property/property-card";
 import { getService, services } from "@/config/services";
+import { siteConfig } from "@/config/site";
 
 export const dynamic = 'force-dynamic';
 
@@ -22,12 +23,12 @@ export async function generateMetadata({
     title,
     description: service.description,
     alternates: {
-      canonical: `https://www.imperialhome.com/services/${slug}`,
+      canonical: `${siteConfig.url}/services/${slug}`,
     },
     openGraph: {
       title,
       description: service.description,
-      url: `https://www.imperialhome.com/services/${slug}`,
+      url: `${siteConfig.url}/services/${slug}`,
       images: [{ url: "/logo.png", width: 1200, height: 630, alt: service.name }],
     },
     twitter: {

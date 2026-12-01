@@ -9,17 +9,18 @@ import { Prisma } from "@prisma/client";
 import type { Metadata } from "next";
 
 import { z } from "zod";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Properties for Sale & Rent in Islamabad (F-6, F-7, F-8, F-10, F-11)",
   description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6, F-7, F-8, F-10, and F-11.",
   alternates: {
-    canonical: "https://www.imperialhome.com/properties",
+    canonical: `${siteConfig.url}/properties`,
   },
   openGraph: {
     title: "Properties for Sale & Rent in Islamabad (F-6, F-7, F-8, F-10, F-11)",
     description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6, F-7, F-8, F-10, and F-11.",
-    url: "https://www.imperialhome.com/properties",
+    url: `${siteConfig.url}/properties`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Islamabad Properties" }],
   },
   twitter: {

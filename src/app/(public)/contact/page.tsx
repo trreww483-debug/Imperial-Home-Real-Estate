@@ -4,17 +4,18 @@ import Image from "next/image";
 import { ContactForm } from "@/components/contact/contact-form";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { getSiteSettings } from "@/app/actions/settings";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact Us | Islamabad Sector Specialists",
   description: "Get in touch with Imperial Home Real Estate for expert property consultations in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
   alternates: {
-    canonical: "https://www.imperialhome.com/contact",
+    canonical: `${siteConfig.url}/contact`,
   },
   openGraph: {
     title: "Contact Imperial Home Real Estate | Islamabad",
     description: "Consult our real estate experts for prime properties in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
-    url: "https://www.imperialhome.com/contact",
+    url: `${siteConfig.url}/contact`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Contact Imperial Home Real Estate" }],
   },
   twitter: {

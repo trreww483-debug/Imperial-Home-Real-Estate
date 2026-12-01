@@ -12,6 +12,7 @@ import { LatestProperties } from "@/components/home/latest-properties";
 import { TestimonialsSlider } from "@/components/home/testimonials-slider";
 import { ServicesShowcase } from "@/components/home/services-showcase";
 import { WhyChooseUsClover } from "@/components/shared/why-choose-us-clover";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
   },
   description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11 for houses, plots, and commercial properties.",
   alternates: {
-    canonical: "https://www.imperialhome.com",
+    canonical: siteConfig.url,
   },
   openGraph: {
     title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6, F-7, F-8, F-10, F-11)",
     description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11.",
-    url: "https://www.imperialhome.com",
+    url: siteConfig.url,
     siteName: "Imperial Home Real Estate",
     images: [
       {

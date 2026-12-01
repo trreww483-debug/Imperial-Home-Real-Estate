@@ -30,8 +30,8 @@ Before clicking "Deploy", expand the **Environment Variables** section and add t
 |-----|-------|-------------|
 | `DATABASE_URL` | `postgresql://...` | The connection string from Step 1. |
 | `AUTH_SECRET` | `your-secret-key` | A random 32+ char string used to encrypt sessions. You can generate one by running `npx auth secret` locally. |
-| `AUTH_URL` | `https://www.imperialhome.com` | Production URL for Auth.js session cookies and redirects. |
-| `NEXTAUTH_URL` | `https://www.imperialhome.com` | Same as `AUTH_URL` for full compatibility. |
+| `AUTH_URL` | `https://imperialhomerealestate.com` | Production URL for Auth.js session cookies and redirects. |
+| `NEXTAUTH_URL` | `https://imperialhomerealestate.com` | Same as `AUTH_URL` for full compatibility. |
 | `CLOUDINARY_CLOUD_NAME` | `your-cloud-name` | Cloudinary credentials for media uploads. |
 | `CLOUDINARY_API_KEY` | `your-api-key` | Cloudinary API Key. |
 | `CLOUDINARY_API_SECRET` | `your-api-secret` | Cloudinary API Secret. |
@@ -61,9 +61,9 @@ This ensures that every time Vercel builds your project, it generates the latest
 
 ---
 
-## Step 6: Custom Domain Setup (`imperialhome.com`)
+## Step 6: Custom Domain Setup (`imperialhomerealestate.com`)
 1. In your Vercel Project Dashboard, navigate to **Settings > Domains**.
-2. Add both `imperialhome.com` and `www.imperialhome.com`.
+2. Add both `imperialhomerealestate.com` and `www.imperialhomerealestate.com`.
 3. In your Domain Registrar (Namecheap, GoDaddy, Cloudflare, etc.), configure the DNS records provided by Vercel:
    - **A Record**: `@` points to `76.76.21.21`
    - **CNAME Record**: `www` points to `cname.vercel-dns.com`
