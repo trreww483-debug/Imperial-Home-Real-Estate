@@ -70,6 +70,9 @@ export const metadata: Metadata = {
       "Your trusted partner for luxury houses, plots, and commercial properties in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
     images: ["/logo.png"],
   },
+  verification: {
+    google: "q_Ce6xdjIbDomTxdUfTHpTPWuhm9FxuIM1Kh2xZ3iVc",
+  },
 };
 
 const organizationSchema = {
