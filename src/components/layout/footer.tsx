@@ -128,37 +128,22 @@ export function Footer({ siteSettings }: { siteSettings: any }) {
             <ul className="space-y-2.5">
               <li>
                 <Link href="/services/houses-for-sale" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Architecture
+                  Houses for Sell, Rent &amp; Purchase
                 </Link>
               </li>
               <li>
                 <Link href="/services/residential-commercial-plots" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Interior Design
+                  Residential &amp; Commercial Plots
                 </Link>
               </li>
               <li>
                 <Link href="/services/commercial-properties" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Finishing
+                  Commercial Properties
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Grey Structure
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Renovation
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Furnishing
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Landscape
+                <Link href="/services/investments-consultancy" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                  Investments Consultancy
                 </Link>
               </li>
             </ul>

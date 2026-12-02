@@ -3,7 +3,6 @@ import {
   Key,
   MapPin,
   Building2,
-  Briefcase,
   TrendingUp,
   ArrowRight,
   Check,
@@ -61,20 +60,6 @@ export const SERVICES_LIST: ServiceItem[] = [
       "Executive corporate offices in prime business districts",
       "High-visibility retail shops & commercial showrooms",
       "Long-term lease advisory and rental yield optimization",
-    ],
-  },
-  {
-    slug: "construction-maintenance",
-    name: "Construction & Maintenance",
-    category: "Turnkey Engineering",
-    tagline: "From foundation engineering to bespoke luxury finishes",
-    description:
-      "Turnkey A+ category grey structures, architectural luxury interiors, and ongoing structural upkeep by certified builders.",
-    icon: Briefcase,
-    bullets: [
-      "A+ grade grey structure construction with premium materials",
-      "Bespoke interior design, luxury woodwork & imported fixtures",
-      "Ongoing structural upkeep and comprehensive maintenance",
     ],
   },
   {

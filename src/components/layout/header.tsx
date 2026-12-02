@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, ChevronRight, Key, MapPin, Building2, Briefcase, TrendingUp, ArrowRight, Phone } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Key, MapPin, Building2, TrendingUp, ArrowRight, Phone } from "lucide-react";
 
 // Nav items before Services dropdown: About placed on second position as requested
 const navBefore = [
@@ -36,12 +36,6 @@ const services = [
     href: "/services/commercial-properties",
     icon: Building2,
     description: "Prime offices & retail spaces across Islamabad sectors.",
-  },
-  {
-    name: "Construction & Maintenance",
-    href: "/services/construction-maintenance",
-    icon: Briefcase,
-    description: "Turnkey grey structures, luxury finishes & ongoing upkeep.",
   },
   {
     name: "Investments Consultancy",

@@ -1,4 +1,4 @@
-import { Key, MapPin, Building2, Briefcase, TrendingUp, ShieldCheck, HeartHandshake, FileCheck, Banknote, Search, ClipboardCheck, Handshake, Landmark, BarChart3, AlertTriangle, Home, Store, WrenchIcon, PaintBucket, Zap, MapPinned, LayoutGrid, ReceiptText } from "lucide-react";
+import { Key, MapPin, Building2, TrendingUp } from "lucide-react";
 import { PropertyCategory, PropertyLabel } from "@prisma/client";
 
 export interface ServiceBullet {
@@ -204,64 +204,6 @@ export const services: ServiceConfig[] = [
     ],
     propertyFilter: {
       categories: ["COMMERCIAL"],
-    },
-  },
-  {
-    slug: "construction-maintenance",
-    name: "Construction & Maintenance",
-    tagline: "From the first brick to the final coat of paint.",
-    description:
-      "Our construction wing focuses on quality, durability, and modern aesthetics. We build structures that stand the test of time — from grey structures to fully furnished luxury homes.",
-    heroImage:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
-    icon: Briefcase,
-    stats: [
-      { value: "A+ Category", label: "Grey Structures" },
-      { value: "Turnkey", label: "Solutions" },
-      { value: "Certified", label: "Professionals" },
-    ],
-    bullets: [
-      {
-        title: "Turnkey Solutions",
-        description:
-          '"A+ Category" construction for grey structures and luxury finishes.',
-      },
-      {
-        title: "Renovation & Upgrades",
-        description:
-          "Modernizing older properties to increase market value.",
-      },
-      {
-        title: "Reliable Maintenance",
-        description:
-          "Ongoing electrical, plumbing, and structural upkeep provided by skilled professionals.",
-      },
-    ],
-    steps: [
-      {
-        step: 1,
-        title: "Design & Planning",
-        description: "We collaborate with architects and engineers to create a detailed construction plan within your budget.",
-      },
-      {
-        step: 2,
-        title: "Grey Structure",
-        description: "A+ Category construction of the foundation, columns, slabs, and brickwork to the highest standards.",
-      },
-      {
-        step: 3,
-        title: "Finishing & Interiors",
-        description: "Premium tiling, plastering, electrical, plumbing, and luxury finishes are applied with care.",
-      },
-      {
-        step: 4,
-        title: "Handover & Maintenance",
-        description: "We hand over the completed project and offer ongoing maintenance packages for peace of mind.",
-      },
-    ],
-    propertyFilter: {
-      categories: ["HOUSE", "UPPER_PORTION", "LOWER_PORTION", "APARTMENT", "COMMERCIAL", "PLOT", "FARMHOUSE"],
-      orderBy: "newest",
     },
   },
   {
