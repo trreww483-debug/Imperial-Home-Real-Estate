@@ -12,20 +12,20 @@ import { z } from "zod";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Properties for Sale & Rent in Islamabad (F-6, F-7, F-8, F-10, F-11)",
-  description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6, F-7, F-8, F-10, and F-11.",
+  title: "Properties for Sale & Rent in Islamabad (F-6 to F-11, G-6 to G-11)",
+  description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
   alternates: {
     canonical: `${siteConfig.url}/properties`,
   },
   openGraph: {
-    title: "Properties for Sale & Rent in Islamabad (F-6, F-7, F-8, F-10, F-11)",
-    description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6, F-7, F-8, F-10, and F-11.",
+    title: "Properties for Sale & Rent in Islamabad (F-6 to F-11, G-6 to G-11)",
+    description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
     url: `${siteConfig.url}/properties`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Islamabad Properties" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Properties for Sale & Rent in Islamabad (F-6, F-7, F-8, F-10, F-11)",
+    title: "Properties for Sale & Rent in Islamabad (F-6 to F-11, G-6 to G-11)",
     description: "Verified luxury houses, plots, villas, and commercial spaces in Islamabad's prime sectors.",
     images: ["/logo.png"],
   },
@@ -181,7 +181,9 @@ export default async function PropertiesPage({
             Find Your <span className="text-accent-400">Dream Property</span>
           </h1>
           <p className="text-base text-white/80 max-w-xl mx-auto font-medium">
-            Browse our handpicked luxury portfolio exclusively in Islamabad prime sectors: F-6, F-7, F-8, F-10, and F-11.
+            Browse our handpicked luxury portfolio exclusively in Islamabad prime sectors:<br />
+            F-6 to F-11<br />
+            G-6 to G-11
           </p>
         </div>
       </section>

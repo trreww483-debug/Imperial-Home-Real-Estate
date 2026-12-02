@@ -16,15 +16,15 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6, F-7, F-8, F-10, F-11)",
+    absolute: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6 to F-11, G-6 to G-11)",
   },
-  description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11 for houses, plots, and commercial properties.",
+  description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11 for houses, plots, and commercial properties.",
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6, F-7, F-8, F-10, F-11)",
-    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11.",
+    title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6 to F-11, G-6 to G-11)",
+    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11.",
     url: siteConfig.url,
     siteName: "Imperial Home Real Estate",
     images: [
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6, F-7, F-8, F-10, F-11)",
-    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11.",
+    title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6 to F-11, G-6 to G-11)",
+    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11.",
     images: ["/logo.png"],
   },
 };

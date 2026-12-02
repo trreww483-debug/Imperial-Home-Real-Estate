@@ -29,7 +29,7 @@ const services = [
     name: "Residential & Commercial Plots",
     href: "/services/residential-commercial-plots",
     icon: MapPin,
-    description: "Prime plots in Islamabad sectors F-6, F-7, F-8, F-10 & F-11.",
+    description: "Prime plots in Islamabad sectors F-6 to F-11, G-6 to G-11.",
   },
   {
     name: "Commercial Properties",
@@ -151,8 +151,9 @@ export function Header({ siteSettings }: { siteSettings: any }) {
                     <span className="text-[11px] font-bold text-primary-400 uppercase tracking-widest">
                       Specialized Services
                     </span>
-                    <span className="text-[11px] font-semibold text-accent-500">
-                      Islamabad F-6 – F-11
+                    <span className="text-[11px] font-semibold text-accent-500 text-right leading-tight">
+                      F-6 to F-11<br />
+                      G-6 to G-11
                     </span>
                   </div>
 

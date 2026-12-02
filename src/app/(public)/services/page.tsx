@@ -4,22 +4,22 @@ import { ServicesShowcase } from "@/components/home/services-showcase";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Real Estate Services in Islamabad (F-6 to F-11)",
+  title: "Real Estate Services in Islamabad (F-6 to F-11, G-6 to G-11)",
   description:
-    "Explore Imperial Home Real Estate's specialized services in Islamabad sectors F-6, F-7, F-8, F-10, and F-11 — houses for sale, prime plots, construction, commercial spaces, and investment consultancy.",
+    "Explore Imperial Home Real Estate's specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11 — houses for sale, prime plots, construction, commercial spaces, and investment consultancy.",
   alternates: {
     canonical: `${siteConfig.url}/services`,
   },
   openGraph: {
     title: "Real Estate Services in Islamabad | Imperial Home Real Estate",
-    description: "Specialized services in Islamabad sectors F-6, F-7, F-8, F-10, and F-11 — houses, plots, construction, and investment consultancy.",
+    description: "Specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11 — houses, plots, construction, and investment consultancy.",
     url: `${siteConfig.url}/services`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Real Estate Services Islamabad" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Real Estate Services in Islamabad | Imperial Home Real Estate",
-    description: "Specialized services in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
+    description: "Specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     images: ["/logo.png"],
   },
 };

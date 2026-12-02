@@ -9,21 +9,21 @@ const slides = [
     alt: "Islamabad Capital Avenue and Margalla Hills",
     headline: "Find Your",
     highlight: "Dream Home",
-    sub: "Discover luxury properties exclusively in Islamabad's prime sectors — F-6, F-7, F-8, F-10, and F-11. Let Imperial Home Real Estate guide you home.",
+    sub: "Discover luxury properties exclusively in Islamabad's prime sectors:\nF-6 to F-11\nG-6 to G-11",
   },
   {
     image: "https://images.unsplash.com/photo-1470756544705-1848092fbe5f?auto=format&fit=crop&w=2000&q=80",
     alt: "Faisal Mosque and Margalla Hills Sunset in Islamabad",
     headline: "Invest in",
     highlight: "Your Future",
-    sub: "Secure your financial future with high-yield real estate investments. We specialize exclusively in Islamabad prime sectors: F-6, F-7, F-8, F-10, and F-11.",
+    sub: "Secure your financial future with high-yield real estate investments exclusively in Islamabad prime sectors:\nF-6 to F-11\nG-6 to G-11",
   },
   {
     image: "https://images.unsplash.com/photo-1705609312569-614e3ddf2770?auto=format&fit=crop&w=2000&q=80",
     alt: "Islamabad Capital City Skyline at Night",
     headline: "Premium",
     highlight: "Real Estate",
-    sub: "From executive villas to modern commercial spaces in F-6, F-7, F-8, F-10, and F-11 — Imperial Home Real Estate delivers transparency, prestige, and proven results.",
+    sub: "From executive villas to modern commercial spaces in F-6 to F-11, G-6 to G-11 — Imperial Home Real Estate delivers transparency, prestige, and proven results.",
   },
 ];
 
@@ -93,7 +93,7 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
 
         {/* Subheadline */}
         <p
-          className="mt-2 sm:mt-4 text-sm sm:text-lg lg:text-xl text-white leading-relaxed max-w-xs sm:max-w-2xl font-medium transition-all duration-500"
+          className="mt-2 sm:mt-4 text-sm sm:text-lg lg:text-xl text-white leading-relaxed max-w-xs sm:max-w-2xl font-medium transition-all duration-500 whitespace-pre-line"
           style={{ opacity: animating ? 0 : 1, transform: animating ? "translateY(8px)" : "translateY(0)", transitionDelay: "60ms" }}
         >
           {slide.sub}

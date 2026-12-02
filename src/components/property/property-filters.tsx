@@ -100,7 +100,7 @@ export function PropertyFilters() {
             <Search className="absolute left-6 h-5 w-5 text-primary-400" />
             <input
               type="text"
-              placeholder="Search by sector (F-6, F-7, F-8, F-10, F-11), title, or keyword..."
+              placeholder="Search by sector (F-6 to F-11, G-6 to G-11), title, or keyword..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="w-full border-0 bg-transparent pl-14 pr-4 py-3.5 text-base font-medium text-primary-900 outline-none focus:outline-none focus:ring-0 placeholder:text-neutral-400"

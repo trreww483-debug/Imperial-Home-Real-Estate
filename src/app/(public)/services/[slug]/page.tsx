@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  const title = `${service.name} in Islamabad (F-6 to F-11)`;
+  const title = `${service.name} in Islamabad (F-6 to F-11, G-6 to G-11)`;
   return {
     title,
     description: service.description,
@@ -155,7 +155,7 @@ export default async function ServicePage({
           <div className="grid grid-cols-3 divide-x divide-primary-100">
             {service.stats.map((stat, i) => (
               <div key={i} className="flex flex-col items-center justify-center text-center py-8 sm:py-10 px-4">
-                <p className="text-2xl sm:text-3xl font-extrabold text-primary-900 tracking-tight">
+                <p className="text-xl sm:text-2xl font-extrabold text-primary-900 tracking-tight whitespace-pre-line">
                   {stat.value}
                 </p>
                 <p className="text-xs sm:text-sm font-bold text-primary-500 uppercase tracking-widest mt-1">

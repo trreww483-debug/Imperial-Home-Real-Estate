@@ -8,20 +8,20 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact Us | Islamabad Sector Specialists",
-  description: "Get in touch with Imperial Home Real Estate for expert property consultations in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
+  description: "Get in touch with Imperial Home Real Estate for expert property consultations in Islamabad sectors F-6 to F-11, G-6 to G-11.",
   alternates: {
     canonical: `${siteConfig.url}/contact`,
   },
   openGraph: {
     title: "Contact Imperial Home Real Estate | Islamabad",
-    description: "Consult our real estate experts for prime properties in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
+    description: "Consult our real estate experts for prime properties in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     url: `${siteConfig.url}/contact`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Contact Imperial Home Real Estate" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Imperial Home Real Estate | Islamabad",
-    description: "Consult our real estate experts for prime properties in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
+    description: "Consult our real estate experts for prime properties in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     images: ["/logo.png"],
   },
 };

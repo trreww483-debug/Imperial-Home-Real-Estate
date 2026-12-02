@@ -26,15 +26,16 @@ export const metadata: Metadata = {
     template: "%s | Imperial Home Real Estate",
   },
   description:
-    "Imperial Home Real Estate — your trusted partner for luxury houses, plots, and commercial properties exclusively in Islamabad prime sectors: F-6, F-7, F-8, F-10, and F-11.",
+    "Imperial Home Real Estate — your trusted partner for luxury houses, plots, and commercial properties exclusively in Islamabad prime sectors: F-6 to F-11 and G-6 to G-11.",
   keywords: [
     "Imperial Home Real Estate",
     "Imperial Home",
     "Islamabad real estate",
-    "Islamabad sectors F-6 F-7 F-8 F-10 F-11",
+    "Islamabad sectors F-6 to F-11 G-6 to G-11",
     "houses for sale Islamabad",
     "plots for sale Islamabad",
-    "F-6 Islamabad real estate",
+    "F-6 to F-11 Islamabad real estate",
+    "G-6 to G-11 Islamabad real estate",
     "F-7 Islamabad real estate",
     "F-8 Islamabad real estate",
     "F-10 Islamabad real estate",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     siteName: "Imperial Home Real Estate",
     title: "Imperial Home Real Estate | Luxury Properties in Islamabad",
     description:
-      "Your trusted partner for buying, selling, and investing in luxury properties in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
+      "Your trusted partner for buying, selling, and investing in luxury properties in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     images: [
       {
         url: "/logo.png",
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Imperial Home Real Estate | Luxury Properties in Islamabad",
     description:
-      "Your trusted partner for luxury houses, plots, and commercial properties in Islamabad sectors F-6, F-7, F-8, F-10, and F-11.",
+      "Your trusted partner for luxury houses, plots, and commercial properties in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     images: ["/logo.png"],
   },
   verification: {
@@ -82,7 +83,7 @@ const organizationSchema = {
   "url": siteUrl,
   "logo": `${siteUrl}/logo.png`,
   "image": `${siteUrl}/logo.png`,
-  "description": "Islamabad's premier luxury real estate agency, specializing exclusively in prime sectors F-6, F-7, F-8, F-10, and F-11.",
+  "description": "Islamabad's premier luxury real estate agency, specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11.",
   "telephone": "+92 333 2834151",
   "address": {
     "@type": "PostalAddress",
@@ -98,11 +99,8 @@ const organizationSchema = {
     "longitude": 73.0116
   },
   "areaServed": [
-    { "@type": "AdministrativeArea", "name": "Sector F-6, Islamabad" },
-    { "@type": "AdministrativeArea", "name": "Sector F-7, Islamabad" },
-    { "@type": "AdministrativeArea", "name": "Sector F-8, Islamabad" },
-    { "@type": "AdministrativeArea", "name": "Sector F-10, Islamabad" },
-    { "@type": "AdministrativeArea", "name": "Sector F-11, Islamabad" }
+    { "@type": "AdministrativeArea", "name": "Sectors F-6 to F-11, Islamabad" },
+    { "@type": "AdministrativeArea", "name": "Sectors G-6 to G-11, Islamabad" }
   ],
   "priceRange": "$$$$"
 };
