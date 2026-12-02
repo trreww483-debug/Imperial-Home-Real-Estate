@@ -78,14 +78,33 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
         <div className="bg-white rounded-3xl shadow-2xl shadow-primary-900/10 border border-neutral-100 overflow-hidden">
           <div className="grid lg:grid-cols-2">
-            <div className="p-8 sm:p-16 flex flex-col justify-center">
-              <span className="text-accent-500 font-bold tracking-wider uppercase text-sm mb-4 block">
+            <div className="p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+              <span className="text-accent-500 font-bold tracking-wider uppercase text-sm mb-3 block">
                 Our Story
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-primary-900 mb-6">{aboutConfig.story.title}</h2>
-              <p className="text-lg text-primary-600 leading-relaxed">
-                {aboutConfig.story.paragraph}
-              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-primary-900 uppercase tracking-tight mb-6">
+                {aboutConfig.story.title}
+              </h2>
+              <div className="space-y-4 text-base sm:text-lg text-primary-600 leading-relaxed">
+                {aboutConfig.story.paragraphs.map((item, idx) => (
+                  <div key={idx}>
+                    {"prefix" in item ? (
+                      <p>
+                        {item.prefix}
+                        <strong className="font-bold text-primary-900">{item.bold}</strong>
+                        {item.suffix}
+                      </p>
+                    ) : "highlight" in item ? (
+                      <div className="space-y-1.5">
+                        <p>{item.text}</p>
+                        <p className="font-bold text-primary-900">{item.highlight}</p>
+                      </div>
+                    ) : (
+                      <p>{item.text}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="relative h-64 sm:h-96 lg:h-auto hidden sm:block">
               <Image

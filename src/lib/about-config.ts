@@ -5,8 +5,30 @@ export const aboutConfig = {
     tagline: "Building Your Future, One Property at a Time.",
   },
   story: {
-    title: "Our Story",
-    paragraph: "Imperial Home Real Estate was founded with a singular vision: to revolutionize the property market in Pakistan by providing transparent, trustworthy, and premium real estate services. Over the years, we have grown from a small local agency into a trusted nationwide partner, helping countless families and businesses find their perfect space.",
+    title: "Imperial Home Real Estate",
+    paragraph:
+      "With over 10 years of experience, Imperial Home Real Estate is dedicated to providing trusted residential and commercial property solutions in Islamabad.",
+    paragraphs: [
+      {
+        prefix: "With over ",
+        bold: "10 years of experience",
+        suffix:
+          ", Imperial Home Real Estate is dedicated to providing trusted residential and commercial property solutions in Islamabad.",
+      },
+      {
+        text: "We specialize in houses, residential portions, furnished homes, commercial plazas, office spaces, commercial floors, and business units.",
+      },
+      {
+        text: "Our services cover Islamabad's prime locations, including:",
+        highlight: "F-6 to F-11, G-6 to G-11, and other sectors of Islamabad.",
+      },
+      {
+        text: "Whether you are looking to rent, buy, or sell a property, our goal is to make your real estate journey simple, smooth, and successful.",
+      },
+      {
+        text: "Our commitment is to provide professional guidance, honest service, and the right property for every client.",
+      },
+    ],
   },
   stats: {
     yearsInBusiness: "10+",
