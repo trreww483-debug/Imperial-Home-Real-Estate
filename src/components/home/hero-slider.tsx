@@ -8,7 +8,7 @@ const slides = [
     image: "https://images.unsplash.com/photo-1685103124885-e8b666f4260f?auto=format&fit=crop&w=2000&q=80",
     alt: "Islamabad Capital Avenue and Margalla Hills",
     headline: "Find Your",
-    highlight: "Dream Home",
+    highlight: "Ideal Property",
     sub: "Discover luxury properties exclusively in Islamabad's prime sectors:\nF-6 to F-11\nG-6 to G-11",
   },
   {
