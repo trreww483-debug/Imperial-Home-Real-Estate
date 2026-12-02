@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     "Islamabad real estate",
     "Islamabad sectors F-6 to F-11 G-6 to G-11",
     "houses for sale Islamabad",
+    "houses for rent Islamabad",
+    "houses for purchase Islamabad",
     "plots for sale Islamabad",
     "F-6 to F-11 Islamabad real estate",
     "G-6 to G-11 Islamabad real estate",
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "Imperial Home Real Estate",
     title: "Imperial Home Real Estate | Luxury Properties in Islamabad",
     description:
-      "Your trusted partner for buying, selling, and investing in luxury properties in Islamabad sectors F-6 to F-11, G-6 to G-11.",
+      "Your trusted partner for property sell, rent, purchase, and investment in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     images: [
       {
         url: "/logo.png",

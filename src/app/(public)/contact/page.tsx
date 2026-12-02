@@ -64,7 +64,7 @@ export default async function ContactPage() {
             Get in Touch
           </h1>
           <p className="text-lg sm:text-xl text-primary-200 max-w-2xl mx-auto font-medium">
-            Have a question about a property, or looking to sell? Our team of experts is here to help you every step of the way.
+            Have a question about a property, or looking to sell, rent, or purchase? Our team of experts is here to help you every step of the way.
           </p>
         </div>
       </section>

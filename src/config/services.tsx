@@ -37,10 +37,10 @@ export interface ServiceConfig {
 export const services: ServiceConfig[] = [
   {
     slug: "houses-for-sale",
-    name: "Houses for Sale/Purchase",
+    name: "Houses for Sell, Rent & Purchase",
     tagline: "We bridge the gap between your dream home and reality.",
     description:
-      "Whether you are looking for an executive residence or a luxury villa in Islamabad's prime sectors (F-6 to F-11, G-6 to G-11), we provide end-to-end brokerage services so you never have to worry about a single detail.",
+      "Whether you are looking to sell, rent, or purchase an executive residence or luxury villa in Islamabad's prime sectors (F-6 to F-11, G-6 to G-11), we provide end-to-end brokerage services so you never have to worry about a single detail.",
     heroImage:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
     icon: Key,

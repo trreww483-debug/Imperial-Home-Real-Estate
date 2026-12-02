@@ -79,7 +79,7 @@ export default async function Home() {
       id: "3",
       name: "Usman Ali",
       role: "Homeowner",
-      quote: "From viewing to closing, they handled everything professionally. I highly recommend them to anyone looking to buy or sell.",
+      quote: "From viewing to closing, they handled everything professionally. I highly recommend them to anyone looking to sell, rent, or purchase.",
       image: null,
       rating: 5,
     },

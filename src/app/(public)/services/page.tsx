@@ -6,20 +6,20 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Real Estate Services in Islamabad (F-6 to F-11, G-6 to G-11)",
   description:
-    "Explore Imperial Home Real Estate's specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11 — houses for sale, prime plots, construction, commercial spaces, and investment consultancy.",
+    "Explore Imperial Home Real Estate's specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11 — houses for sell, rent, and purchase, prime plots, construction, commercial spaces, and investment consultancy.",
   alternates: {
     canonical: `${siteConfig.url}/services`,
   },
   openGraph: {
     title: "Real Estate Services in Islamabad | Imperial Home Real Estate",
-    description: "Specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11 — houses, plots, construction, and investment consultancy.",
+    description: "Specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11 — houses for sell, rent, and purchase, plots, construction, and investment consultancy.",
     url: `${siteConfig.url}/services`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Real Estate Services Islamabad" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Real Estate Services in Islamabad | Imperial Home Real Estate",
-    description: "Specialized services in Islamabad sectors F-6 to F-11, G-6 to G-11.",
+    description: "Specialized services for sell, rent, and purchase in Islamabad sectors F-6 to F-11, G-6 to G-11.",
     images: ["/logo.png"],
   },
 };
@@ -43,7 +43,7 @@ export default function ServicesPage() {
           </span>
           <h1 className="text-4xl sm:text-6xl font-bold text-white mb-6">Our Services</h1>
           <p className="text-xl text-primary-200 max-w-2xl mx-auto">
-            Comprehensive real estate solutions — from buying your first home to growing your investment portfolio.
+            Comprehensive real estate solutions — from property sell, rent, and purchase to growing your investment portfolio.
           </p>
         </div>
       </section>

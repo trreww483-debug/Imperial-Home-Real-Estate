@@ -20,10 +20,10 @@ const navAfter = [
 
 const services = [
   {
-    name: "Houses for Sale/Purchase",
+    name: "Houses for Sell, Rent & Purchase",
     href: "/services/houses-for-sale",
     icon: Key,
-    description: "End-to-end brokerage with full legal scrutiny & paperwork.",
+    description: "End-to-end sell, rent & purchase brokerage with full legal scrutiny.",
   },
   {
     name: "Residential & Commercial Plots",

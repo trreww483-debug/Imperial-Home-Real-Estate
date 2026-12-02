@@ -23,11 +23,11 @@ export interface ServiceItem {
 export const SERVICES_LIST: ServiceItem[] = [
   {
     slug: "houses-for-sale",
-    name: "Houses for Sale & Purchase",
+    name: "Houses for Sell, Rent & Purchase",
     category: "Residential Brokerage",
     tagline: "Bridging the gap between your dream home and reality",
     description:
-      "End-to-end residential brokerage with meticulous title verification, CDA & RDA transfer handling, and full financial compliance.",
+      "End-to-end residential brokerage for sell, rent, and purchase with meticulous title verification, CDA & RDA transfer handling, and full financial compliance.",
     icon: Key,
     bullets: [
       "Rigorous legal scrutiny of allotment letters & title deeds",

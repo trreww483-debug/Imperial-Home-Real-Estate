@@ -23,7 +23,7 @@ export const aboutConfig = {
         highlight: "F-6 to F-11, G-6 to G-11, and other sectors of Islamabad.",
       },
       {
-        text: "Whether you are looking to rent, buy, or sell a property, our goal is to make your real estate journey simple, smooth, and successful.",
+        text: "Whether you are looking to sell, rent, or purchase a property, our goal is to make your real estate journey simple, smooth, and successful.",
       },
       {
         text: "Our commitment is to provide professional guidance, honest service, and the right property for every client.",

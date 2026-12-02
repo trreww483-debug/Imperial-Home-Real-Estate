@@ -12,21 +12,21 @@ import { z } from "zod";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Properties for Sale & Rent in Islamabad (F-6 to F-11, G-6 to G-11)",
-  description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
+  title: "Properties for Sell, Rent & Purchase in Islamabad (F-6 to F-11, G-6 to G-11)",
+  description: "Discover verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
   alternates: {
     canonical: `${siteConfig.url}/properties`,
   },
   openGraph: {
-    title: "Properties for Sale & Rent in Islamabad (F-6 to F-11, G-6 to G-11)",
-    description: "Discover verified luxury houses, plots, villas, and commercial spaces exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
+    title: "Properties for Sell, Rent & Purchase in Islamabad (F-6 to F-11, G-6 to G-11)",
+    description: "Discover verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
     url: `${siteConfig.url}/properties`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Islamabad Properties" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Properties for Sale & Rent in Islamabad (F-6 to F-11, G-6 to G-11)",
-    description: "Verified luxury houses, plots, villas, and commercial spaces in Islamabad's prime sectors.",
+    title: "Properties for Sell, Rent & Purchase in Islamabad (F-6 to F-11, G-6 to G-11)",
+    description: "Verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase in Islamabad's prime sectors.",
     images: ["/logo.png"],
   },
 };
