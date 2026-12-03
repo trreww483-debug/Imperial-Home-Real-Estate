@@ -97,8 +97,8 @@ const organizationSchema = {
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 33.6931,
-    "longitude": 73.0116
+    "latitude": 33.6971,
+    "longitude": 73.0123
   },
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Sectors F-6 to F-11, Islamabad" },

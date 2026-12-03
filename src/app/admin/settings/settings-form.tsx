@@ -218,7 +218,7 @@ export function SettingsForm({ initialData }: { initialData: SiteSettingsData })
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                placeholder="e.g. Executive Center, Sector F-7 Markaz, Islamabad"
+                placeholder="e.g. F-10 Markaz, Islamabad"
                 className={inputClass}
               />
             </div>

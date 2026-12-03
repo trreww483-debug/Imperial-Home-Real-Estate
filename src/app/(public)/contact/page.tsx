@@ -80,7 +80,7 @@ export default async function ContactPage() {
             </div>
             <h3 className="text-xl font-bold text-primary-900 mb-2">Our Office</h3>
             <p className="text-primary-600 leading-relaxed font-medium">
-              {siteSettings?.address}<br/>{siteSettings?.city}
+              {siteSettings?.address || "F-10 Markaz"}<br/>{siteSettings?.city || "Islamabad, Pakistan"}
             </p>
           </div>
 
@@ -135,14 +135,14 @@ export default async function ContactPage() {
             {/* Map */}
             <div className="flex-1 relative min-h-[400px]">
               <iframe 
-                src="https://maps.google.com/maps?q=33.5260278,73.1559722&hl=en&z=16&output=embed" 
+                src="https://maps.google.com/maps?q=F-10+Markaz,+Islamabad,+Pakistan&hl=en&z=16&output=embed" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
                 allowFullScreen={false} 
                 loading="lazy" 
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Office Location Map"
+                title="Imperial Home Real Estate — F-10 Markaz, Islamabad Office Map"
                 className="absolute inset-0 grayscale contrast-125 hover:grayscale-0 transition-all duration-700 object-cover"
               />
             </div>
