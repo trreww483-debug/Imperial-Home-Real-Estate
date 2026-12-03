@@ -222,7 +222,7 @@ export function PropertyTable({
         {/* Row 2: Sector / Category / Price */}
         <div className="flex flex-wrap items-center gap-3">
           <select value={fSector} onChange={e => setFSector(e.target.value)} className={SELECT_CLS}>
-            <option value="">All Sectors (F-6 to F-11, G-6 to G-11)</option>
+            <option value="">All CDA Sectors in Islamabad</option>
             {ISLAMABAD_SECTORS.map(sec => <option key={sec} value={sec}>Sector {sec}</option>)}
           </select>
 

@@ -40,10 +40,10 @@ export const SERVICES_LIST: ServiceItem[] = [
     category: "Land & Master Developments",
     tagline: "Secure your future with high-growth land investments",
     description:
-      "Prime residential and commercial plots verified exclusively across Islamabad sectors: F-6 to F-11, G-6 to G-11.",
+      "Prime residential and commercial plots verified across all CDA sectors in Islamabad.",
     icon: MapPin,
     bullets: [
-      "Residential plots in prime sectors F-6 to F-11, G-6 to G-11",
+      "Residential plots across all CDA sectors in Islamabad",
       "High-yield commercial land for multi-storey developments",
       "Physical site inspections & layout CDA NOC verification",
     ],
@@ -54,7 +54,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     category: "Corporate & Retail Corridors",
     tagline: "Elevate your business presence in prime commercial corridors",
     description:
-      "Corporate office spaces and high-footfall commercial spaces in Islamabad's prime sectors (F-6 to F-11, G-6 to G-11).",
+      "Corporate office spaces and high-footfall commercial spaces across all CDA sectors in Islamabad.",
     icon: Building2,
     bullets: [
       "Executive corporate offices in prime business districts",

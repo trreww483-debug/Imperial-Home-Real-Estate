@@ -9,13 +9,13 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About Us | Islamabad Luxury Real Estate",
-  description: "Learn about Imperial Home Real Estate, our founder Mr. Abideen, and our specialized luxury property services in Islamabad sectors F-6 to F-11, G-6 to G-11.",
+  description: "Learn about Imperial Home Real Estate, our founder Mr. Abideen, and our specialized luxury property services across all CDA sectors in Islamabad.",
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
     title: "About Imperial Home Real Estate | Islamabad",
-    description: "Learn about Imperial Home Real Estate, our founder Mr. Abideen, and our specialized luxury property services in Islamabad sectors F-6 to F-11, G-6 to G-11.",
+    description: "Learn about Imperial Home Real Estate, our founder Mr. Abideen, and our specialized luxury property services across all CDA sectors in Islamabad.",
     url: `${siteConfig.url}/about`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Imperial Home Real Estate" }],
   },
@@ -195,9 +195,7 @@ export default async function AboutPage() {
               </div>
               <h3 className="text-lg font-bold text-white mb-2">Prime Sector Focus</h3>
               <p className="text-sm text-primary-300 leading-relaxed font-medium">
-                Deep specialization and market authority exclusively across Islamabad sectors:<br />
-                F-6 to F-11<br />
-                G-6 to G-11
+                Deep specialization and market authority across all CDA sectors in Islamabad.
               </p>
             </div>
 

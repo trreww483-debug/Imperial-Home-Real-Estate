@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  const title = `${service.name} in Islamabad (F-6 to F-11, G-6 to G-11)`;
+  const title = `${service.name} Across All CDA Sectors in Islamabad`;
   return {
     title,
     description: service.description,

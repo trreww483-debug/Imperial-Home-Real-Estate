@@ -16,15 +16,15 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6 to F-11, G-6 to G-11)",
+    absolute: "Imperial Home Real Estate | Luxury Properties Across All CDA Sectors in Islamabad",
   },
-  description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11 for houses, plots, and commercial properties.",
+  description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing across all CDA sectors in Islamabad for houses, plots, and commercial properties.",
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6 to F-11, G-6 to G-11)",
-    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11.",
+    title: "Imperial Home Real Estate | Luxury Properties Across All CDA Sectors in Islamabad",
+    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing across all CDA sectors in Islamabad.",
     url: siteConfig.url,
     siteName: "Imperial Home Real Estate",
     images: [
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Imperial Home Real Estate | Luxury Properties in Islamabad (F-6 to F-11, G-6 to G-11)",
-    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing exclusively in prime sectors F-6 to F-11, G-6 to G-11.",
+    title: "Imperial Home Real Estate | Luxury Properties Across All CDA Sectors in Islamabad",
+    description: "Imperial Home Real Estate is Islamabad's premier luxury real estate agency. Specializing across all CDA sectors in Islamabad.",
     images: ["/logo.png"],
   },
 };

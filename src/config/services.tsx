@@ -40,7 +40,7 @@ export const services: ServiceConfig[] = [
     name: "Houses for Sell, Rent & Purchase",
     tagline: "We bridge the gap between your dream home and reality.",
     description:
-      "Whether you are looking to sell, rent, or purchase an executive residence or luxury villa in Islamabad's prime sectors (F-6 to F-11, G-6 to G-11), we provide end-to-end brokerage services so you never have to worry about a single detail.",
+      "Whether you are looking to sell, rent, or purchase an executive residence or luxury villa across all CDA sectors in Islamabad, we provide end-to-end brokerage services so you never have to worry about a single detail.",
     heroImage:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
     icon: Key,
@@ -97,13 +97,13 @@ export const services: ServiceConfig[] = [
     name: "Residential & Commercial Plots",
     tagline: "Secure your future with the right piece of land.",
     description:
-      "We specialize in identifying high-growth, prime plots exclusively across Islamabad sectors: F-6 to F-11, G-6 to G-11 — helping you invest in land that appreciates.",
+      "We specialize in identifying high-growth, prime plots across all CDA sectors in Islamabad — helping you invest in land that appreciates.",
     heroImage:
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
     icon: MapPin,
     stats: [
       { value: "1,000+", label: "Plots Sold" },
-      { value: "F-6 to F-11\nG-6 to G-11", label: "Prime Sectors" },
+      { value: "All CDA Sectors", label: "Islamabad" },
       { value: "File & Possession", label: "Both Available" },
     ],
     bullets: [
@@ -154,12 +154,12 @@ export const services: ServiceConfig[] = [
     name: "Commercial Properties",
     tagline: "Elevate your business presence with prime commercial real estate.",
     description:
-      "We help entrepreneurs and corporations find the perfect space to thrive — from modern offices to high-footfall commercial spaces across Islamabad sectors F-6 to F-11, G-6 to G-11.",
+      "We help entrepreneurs and corporations find the perfect space to thrive — from modern offices to high-footfall commercial spaces across all CDA sectors in Islamabad.",
     heroImage:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
     icon: Building2,
     stats: [
-      { value: "F-6 to F-11\nG-6 to G-11", label: "Prime Sectors" },
+      { value: "All CDA Sectors", label: "Islamabad" },
       { value: "Office & Retail", label: "All Types" },
       { value: "Long-term", label: "Lease Management" },
     ],
@@ -167,7 +167,7 @@ export const services: ServiceConfig[] = [
       {
         title: "Corporate Spaces",
         description:
-          "Modern corporate layouts in Islamabad prime sectors (F-6 to F-11, G-6 to G-11).",
+          "Modern corporate layouts across all CDA sectors in Islamabad.",
       },
       {
         title: "Retail Success",

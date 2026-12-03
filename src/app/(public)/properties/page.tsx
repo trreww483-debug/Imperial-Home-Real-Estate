@@ -12,21 +12,21 @@ import { z } from "zod";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Properties for Sell, Rent & Purchase in Islamabad (F-6 to F-11, G-6 to G-11)",
-  description: "Discover verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
+  title: "Properties for Sell, Rent & Purchase Across All CDA Sectors in Islamabad",
+  description: "Discover verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase across all CDA sectors in Islamabad.",
   alternates: {
     canonical: `${siteConfig.url}/properties`,
   },
   openGraph: {
-    title: "Properties for Sell, Rent & Purchase in Islamabad (F-6 to F-11, G-6 to G-11)",
-    description: "Discover verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase exclusively in Islamabad's prime sectors F-6 to F-11, G-6 to G-11.",
+    title: "Properties for Sell, Rent & Purchase Across All CDA Sectors in Islamabad",
+    description: "Discover verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase across all CDA sectors in Islamabad.",
     url: `${siteConfig.url}/properties`,
     images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Islamabad Properties" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Properties for Sell, Rent & Purchase in Islamabad (F-6 to F-11, G-6 to G-11)",
-    description: "Verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase in Islamabad's prime sectors.",
+    title: "Properties for Sell, Rent & Purchase Across All CDA Sectors in Islamabad",
+    description: "Verified luxury houses, plots, villas, and commercial spaces for sell, rent, and purchase across all CDA sectors in Islamabad.",
     images: ["/logo.png"],
   },
 };
@@ -181,9 +181,7 @@ export default async function PropertiesPage({
             Find Your <span className="text-accent-400">Dream Property</span>
           </h1>
           <p className="text-base text-white/80 max-w-xl mx-auto font-medium">
-            Browse our handpicked luxury portfolio exclusively in Islamabad prime sectors:<br />
-            F-6 to F-11<br />
-            G-6 to G-11
+            Browse our handpicked luxury portfolio across all CDA sectors in Islamabad.
           </p>
         </div>
       </section>

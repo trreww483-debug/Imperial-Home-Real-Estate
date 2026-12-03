@@ -20,7 +20,7 @@ export const aboutConfig = {
       },
       {
         text: "Our services cover Islamabad's prime locations, including:",
-        highlight: "F-6 to F-11, G-6 to G-11, and other sectors of Islamabad.",
+        highlight: "All CDA sectors in Islamabad.",
       },
       {
         text: "Whether you are looking to sell, rent, or purchase a property, our goal is to make your real estate journey simple, smooth, and successful.",
