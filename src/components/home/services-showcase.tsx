@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   Key,
+  Home,
   MapPin,
   Building2,
   TrendingUp,
@@ -32,6 +33,20 @@ export const SERVICES_LIST: ServiceItem[] = [
       "Rigorous legal scrutiny of allotment letters & title deeds",
       "CDA, RDA, and private housing society transfers",
       "FBR tax compliance & transparent documentation",
+    ],
+  },
+  {
+    slug: "house-portion-commercial-rent",
+    name: "House, Portion, Commercial Space, Shop, Plaza Unit & Rent Service",
+    category: "Residential & Commercial Rentals",
+    tagline: "Verified rental properties across all CDA sectors in Islamabad",
+    description:
+      "Complete rental solutions for houses, upper and lower portions, furnished homes, commercial spaces, shops, and plaza units across all CDA sectors in Islamabad.",
+    icon: Home,
+    bullets: [
+      "Full houses, upper & lower portions, and furnished residences for rent",
+      "Commercial spaces, retail shops, office floors, and plaza units",
+      "Transparent tenancy agreements, screening & smooth handover",
     ],
   },
   {

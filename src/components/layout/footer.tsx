@@ -132,6 +132,11 @@ export function Footer({ siteSettings }: { siteSettings: any }) {
                 </Link>
               </li>
               <li>
+                <Link href="/services/house-portion-commercial-rent" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                  House, Portion, Commercial Space, Shop, Plaza Unit &amp; Rent Service
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/residential-commercial-plots" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
                   Residential &amp; Commercial Plots
                 </Link>

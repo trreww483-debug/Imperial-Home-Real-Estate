@@ -57,6 +57,9 @@ export default async function ServicePage({
     relatedProperties = await prisma.property.findMany({
       where: {
         status: "AVAILABLE",
+        ...(service.propertyFilter.type
+          ? { type: service.propertyFilter.type }
+          : {}),
         ...(service.propertyFilter.categories
           ? { category: { in: service.propertyFilter.categories } }
           : {}),

@@ -1,5 +1,5 @@
-import { Key, MapPin, Building2, TrendingUp } from "lucide-react";
-import { PropertyCategory, PropertyLabel } from "@prisma/client";
+import { Key, MapPin, Building2, TrendingUp, Home } from "lucide-react";
+import { PropertyCategory, PropertyLabel, PropertyListingType } from "@prisma/client";
 
 export interface ServiceBullet {
   title: string;
@@ -28,6 +28,7 @@ export interface ServiceConfig {
   bullets: ServiceBullet[];
   steps: ServiceStep[];
   propertyFilter: {
+    type?: PropertyListingType;
     categories?: PropertyCategory[];
     label?: PropertyLabel;
     orderBy?: "newest" | "label";
@@ -90,6 +91,64 @@ export const services: ServiceConfig[] = [
     ],
     propertyFilter: {
       categories: ["HOUSE", "UPPER_PORTION", "LOWER_PORTION", "APARTMENT", "FARMHOUSE"],
+    },
+  },
+  {
+    slug: "house-portion-commercial-rent",
+    name: "House, Portion, Commercial Space, Shop, Plaza Unit & Rent Service",
+    tagline: "Verified residential and commercial rentals across all CDA sectors in Islamabad.",
+    description:
+      "Dedicated rental brokerage for full houses, upper and lower portions, furnished residences, commercial spaces, retail shops, plaza floors, and business units across all CDA sectors in Islamabad.",
+    heroImage:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
+    icon: Home,
+    stats: [
+      { value: "All CDA Sectors", label: "Islamabad" },
+      { value: "Residential & Commercial", label: "Rental Solutions" },
+      { value: "Verified", label: "Lease Agreements" },
+    ],
+    bullets: [
+      {
+        title: "Houses & Residential Portions",
+        description:
+          "Independent houses, upper portions, lower portions, and furnished family residences across all CDA sectors in Islamabad.",
+      },
+      {
+        title: "Shops, Plaza Units & Offices",
+        description:
+          "High-footfall retail shops, plaza units, corporate floors, and commercial spaces in prime Islamabad business centers.",
+      },
+      {
+        title: "End-to-End Rent Service",
+        description:
+          "Tenant screening, transparent rent agreements, security deposit documentation, and smooth property handover.",
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: "Rental Consultation",
+        description: "Share your preferred CDA sector, property type (house, portion, shop, office, or plaza unit), and monthly budget.",
+      },
+      {
+        step: 2,
+        title: "Verified Property Tours",
+        description: "We shortlist verified rental options matching your requirements and schedule guided site visits.",
+      },
+      {
+        step: 3,
+        title: "Lease Negotiation & Screening",
+        description: "Fair rent terms, advance/security clauses, and verified tenant/landlord background screening.",
+      },
+      {
+        step: 4,
+        title: "Agreement & Key Handover",
+        description: "Complete legal lease agreement drafting, police verification guidance, and seamless possession.",
+      },
+    ],
+    propertyFilter: {
+      type: "RENT",
+      categories: ["HOUSE", "UPPER_PORTION", "LOWER_PORTION", "COMMERCIAL", "SHOP", "BUILDING", "APARTMENT"],
     },
   },
   {
