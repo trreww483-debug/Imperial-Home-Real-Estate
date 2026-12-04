@@ -107,18 +107,18 @@ export function ServicesShowcase({
   showConsultationBanner = true,
 }: ServicesShowcaseProps) {
   return (
-    <section className="py-20 sm:py-24 bg-primary-50 border-t border-primary-100">
+    <section className="py-14 sm:py-24 bg-primary-50 border-t border-primary-100 overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="max-w-3xl mb-14 sm:mb-16">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-accent-600 mb-3">
+        <div className="max-w-3xl mb-10 sm:mb-16">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-accent-600 mb-2.5 sm:mb-3">
             {badgeText}
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-primary-950 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-primary-950 tracking-tight leading-tight">
             {title}
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-primary-600 leading-relaxed font-normal">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-primary-600 leading-relaxed font-normal">
             {subtitle}
           </p>
         </div>
@@ -132,34 +132,34 @@ export function ServicesShowcase({
             return (
               <div
                 key={service.slug}
-                className="group py-8 sm:py-10 transition-colors duration-200 hover:bg-white/70 sm:px-6 -mx-4 sm:-mx-6 rounded-lg"
+                className="group py-6 sm:py-10 px-4 sm:px-6 -mx-4 sm:-mx-6 transition-colors duration-200 hover:bg-white/70 rounded-lg"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
                   
                   {/* Left: Number + Icon + Title + Category */}
                   <div className="lg:col-span-5">
-                    <div className="flex items-center gap-3 mb-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
                       <span className="text-xs font-mono font-bold text-accent-600 tracking-wider">
                         {itemNumber}
                       </span>
                       <span className="text-neutral-300">/</span>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary-500">
+                      <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-primary-500">
                         {service.category}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 mt-1">
-                      <div className="h-9 w-9 rounded-lg bg-white border border-primary-200/70 text-primary-700 flex items-center justify-center group-hover:bg-accent-50 group-hover:text-accent-600 group-hover:border-accent-200 transition-colors shrink-0 shadow-2xs">
+                    <div className="flex items-start sm:items-center gap-3 mt-1.5">
+                      <div className="h-9 w-9 rounded-lg bg-white border border-primary-200/70 text-primary-700 flex items-center justify-center group-hover:bg-accent-50 group-hover:text-accent-600 group-hover:border-accent-200 transition-colors shrink-0 shadow-2xs mt-0.5 sm:mt-0">
                         <Icon className="h-4.5 w-4.5" />
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-primary-950 group-hover:text-accent-600 transition-colors tracking-tight">
+                      <h3 className="text-lg sm:text-2xl font-bold text-primary-950 group-hover:text-accent-600 transition-colors tracking-tight leading-snug">
                         <Link href={`/services/${service.slug}`}>
                           {service.name}
                         </Link>
                       </h3>
                     </div>
 
-                    <p className="mt-2 text-xs sm:text-sm font-medium text-accent-700/90">
+                    <p className="mt-2 text-xs sm:text-sm font-medium text-accent-700/90 leading-relaxed">
                       {service.tagline}
                     </p>
                   </div>
@@ -209,10 +209,10 @@ export function ServicesShowcase({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-primary-900 hover:bg-accent-600 text-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-primary-900 hover:bg-accent-600 text-white shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer w-full sm:w-auto"
               >
                 <span>Request Consultation</span>
                 <ArrowRight className="h-4 w-4" />
@@ -221,7 +221,7 @@ export function ServicesShowcase({
                 href="https://wa.me/923332834151?text=Hi%20Imperial%20Home%20Real%20Estate,%20I%20would%20like%20to%20inquire%20about%20your%20services."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-white border border-primary-200 hover:border-emerald-600 hover:text-emerald-700 text-primary-800 transition-all duration-200 shadow-sm cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-white border border-primary-200 hover:border-emerald-600 hover:text-emerald-700 text-primary-800 transition-all duration-200 shadow-sm cursor-pointer w-full sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-600" />
                 <span>WhatsApp Inquiry</span>
