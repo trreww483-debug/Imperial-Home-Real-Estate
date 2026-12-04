@@ -62,11 +62,22 @@ export default function LoginPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent" />
         
         <div className="relative z-10 p-12 flex flex-col justify-between w-full h-full">
-          <div>
+          <div className="flex items-center justify-between">
             <Link href="/" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors">
               <ArrowLeft className="h-5 w-5" />
               <span className="font-medium">Back to website</span>
             </Link>
+            <div className="h-14 w-14 rounded-2xl bg-white p-1.5 shadow-lg overflow-hidden flex items-center justify-center">
+              <Image
+                src="/logo.png"
+                alt="Imperial Home Real Estate Logo"
+                width={112}
+                height={112}
+                quality={100}
+                className="h-full w-full object-contain"
+                priority
+              />
+            </div>
           </div>
           <div className="max-w-xl">
             <h2 className="text-4xl font-bold text-white mb-6 leading-tight">
@@ -91,14 +102,14 @@ export default function LoginPage() {
           {/* Header */}
           <div className="mb-10 text-center lg:text-left">
             <div className="lg:hidden flex justify-center mb-6">
-              <div className="h-20 w-20 rounded-full overflow-hidden shadow-md border border-primary-200/60 flex items-center justify-center">
+              <div className="h-24 w-24 rounded-2xl bg-white p-2 overflow-hidden shadow-md border border-primary-200/60 flex items-center justify-center">
                 <Image
                   src="/logo.png"
                   alt="Imperial Home Real Estate Logo"
                   width={160}
                   height={160}
                   quality={100}
-                  className="h-full w-full object-cover rounded-full"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </div>
