@@ -15,6 +15,7 @@ const navBefore = [
 
 // Nav items after Services dropdown
 const navAfter = [
+  { name: "Blogs", href: "/blogs" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -214,9 +215,11 @@ export function Header({ siteSettings }: { siteSettings: any }) {
               )}
             </div>
 
-            {/* 5. Contact */}
+            {/* 5. Blogs & Contact */}
             {navAfter.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.href === "/blogs" && pathname.startsWith("/blogs"));
               return (
                 <Link
                   key={item.name}
@@ -342,9 +345,11 @@ export function Header({ siteSettings }: { siteSettings: any }) {
               )}
             </div>
 
-            {/* 5. Contact */}
+            {/* 5. Blogs & Contact */}
             {navAfter.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.href === "/blogs" && pathname.startsWith("/blogs"));
               return (
                 <Link
                   key={item.name}

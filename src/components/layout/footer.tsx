@@ -103,8 +103,8 @@ export function Footer({ siteSettings }: { siteSettings: any }) {
                 </Link>
               </li>
               <li>
-                <Link href="/properties?type=new" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-                  Blog
+                <Link href="/blogs" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                  Blogs
                 </Link>
               </li>
               <li>

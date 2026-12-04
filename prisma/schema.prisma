@@ -140,6 +140,7 @@ model User {
   assignedProperties Property[] @relation("PropertyAssignedTo")
   assignedClients    Client[]   @relation("ClientAssignedStaff")
   staffInventories   StaffInventory[] @relation("StaffInventoryCreatedBy")
+  blogs              Blog[]     @relation("BlogAuthor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -382,4 +383,31 @@ model SocietyItem {
   updatedAt  DateTime @updatedAt
 
   @@unique([name, societyId])
+}
+
+// =============================================================
+// BLOGS (Text-only editorial articles)
+// =============================================================
+
+model Blog {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String   @db.Text
+  content     String   @db.Text
+  category    String   @default("Market Insights")
+  authorName  String?
+  readTime    Int      @default(3)
+  isPublished Boolean  @default(true)
+  publishedAt DateTime @default(now())
+
+  authorId    String
+  author      User     @relation("BlogAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([isPublished, publishedAt])
+  @@index([category])
 }

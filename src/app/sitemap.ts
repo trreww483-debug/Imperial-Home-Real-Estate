@@ -27,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/blogs`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -48,14 +54,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // Dynamic active property routes
+  // Dynamic active property routes & published blogs
   let propertyRoutes: MetadataRoute.Sitemap = [];
+  let blogRoutes: MetadataRoute.Sitemap = [];
   try {
-    const properties = await prisma.property.findMany({
-      where: { isActive: true },
-      select: { id: true, updatedAt: true },
-      orderBy: { updatedAt: "desc" },
-    });
+    const [properties, blogs] = await Promise.all([
+      prisma.property.findMany({
+        where: { isActive: true },
+        select: { id: true, updatedAt: true },
+        orderBy: { updatedAt: "desc" },
+      }),
+      prisma.blog.findMany({
+        where: { isPublished: true },
+        select: { slug: true, updatedAt: true },
+        orderBy: { publishedAt: "desc" },
+      }),
+    ]);
 
     propertyRoutes = properties.map((prop) => ({
       url: `${baseUrl}/properties/${prop.id}`,
@@ -63,9 +77,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.85,
     }));
+
+    blogRoutes = blogs.map((blog) => ({
+      url: `${baseUrl}/blogs/${blog.slug}`,
+      lastModified: blog.updatedAt,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    }));
   } catch (error) {
-    console.error("Failed to fetch properties for sitemap:", error);
+    console.error("Failed to fetch sitemap routes:", error);
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...propertyRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...propertyRoutes, ...blogRoutes];
 }
