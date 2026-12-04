@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Clock, Calendar, ArrowRight, Search, User } from "lucide-react";
+import { BookOpen, Clock, Calendar, ArrowRight, User } from "lucide-react";
 import { getPublishedBlogs } from "@/app/actions/blogs";
-import { BLOG_CATEGORIES } from "@/config/blogs";
+import { BlogFilterBar } from "@/components/blog/blog-filter-bar";
 import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-dynamic";
@@ -30,20 +30,20 @@ export const metadata: Metadata = {
 };
 
 interface BlogsPageProps {
-  searchParams: Promise<{ category?: string; query?: string }>;
+  searchParams: Promise<{ category?: string; query?: string; sort?: string }>;
 }
 
 export default async function BlogsPage({ searchParams }: BlogsPageProps) {
   const resolved = await searchParams;
   const activeCategory = resolved.category || "All";
   const activeQuery = resolved.query || "";
+  const activeSort = resolved.sort || "newest";
 
   const blogs = await getPublishedBlogs({
     category: activeCategory,
     query: activeQuery,
+    sort: activeSort,
   });
-
-  const filterCategories = ["All", ...BLOG_CATEGORIES];
 
   return (
     <main className="min-h-screen bg-neutral-50 pb-24">
@@ -64,55 +64,13 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
         </div>
       </section>
 
-      {/* Search & Category Filter Bar */}
+      {/* Search & Dropdown Filters */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
-        <div className="bg-white rounded-2xl shadow-lg shadow-primary-950/5 border border-neutral-200 p-4 sm:p-5 space-y-4">
-          <form action="/blogs" method="GET" className="flex flex-col sm:flex-row gap-3">
-            {activeCategory !== "All" && (
-              <input type="hidden" name="category" value={activeCategory} />
-            )}
-            <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
-              <input
-                type="text"
-                name="query"
-                defaultValue={activeQuery}
-                placeholder="Search articles by keyword, CDA sector, or topic..."
-                className="w-full rounded-xl border border-neutral-200 bg-neutral-50 pl-10 pr-4 py-2.5 text-sm font-medium text-primary-900 placeholder:text-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500"
-              />
-            </div>
-            <button
-              type="submit"
-              className="px-6 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-bold transition-colors shrink-0 cursor-pointer"
-            >
-              Search Articles
-            </button>
-          </form>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {filterCategories.map((cat) => {
-              const isSelected = activeCategory === cat;
-              const params = new URLSearchParams();
-              if (cat !== "All") params.set("category", cat);
-              if (activeQuery) params.set("query", activeQuery);
-              const href = params.toString() ? `/blogs?${params.toString()}` : "/blogs";
-
-              return (
-                <Link
-                  key={cat}
-                  href={href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                    isSelected
-                      ? "bg-primary-900 text-white shadow-xs"
-                      : "bg-neutral-100 text-primary-700 hover:bg-neutral-200"
-                  }`}
-                >
-                  {cat}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+        <BlogFilterBar
+          activeCategory={activeCategory}
+          activeQuery={activeQuery}
+          activeSort={activeSort}
+        />
       </section>
 
       {/* Text-Only Articles Grid */}

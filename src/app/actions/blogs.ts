@@ -60,6 +60,7 @@ async function ensureUniqueSlug(baseTitle: string, excludeId?: string): Promise<
 export async function getPublishedBlogs(options?: {
   category?: string;
   query?: string;
+  sort?: string;
 }) {
   try {
     const where: any = { isPublished: true };
@@ -76,9 +77,16 @@ export async function getPublishedBlogs(options?: {
       ];
     }
 
+    const orderBy: any =
+      options?.sort === "oldest"
+        ? [{ publishedAt: "asc" }, { createdAt: "asc" }]
+        : options?.sort === "shortest"
+        ? [{ readTime: "asc" }, { publishedAt: "desc" }]
+        : [{ publishedAt: "desc" }, { createdAt: "desc" }];
+
     return await prisma.blog.findMany({
       where,
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      orderBy,
       select: {
         id: true,
         title: true,
@@ -102,8 +110,12 @@ export async function getPublishedBlogs(options?: {
 
 export async function getPublishedBlogBySlug(slug: string) {
   try {
+    const normalizedSlug = decodeURIComponent(slug).trim().toLowerCase();
     return await prisma.blog.findFirst({
-      where: { slug, isPublished: true },
+      where: {
+        slug: { equals: normalizedSlug, mode: "insensitive" },
+        isPublished: true,
+      },
       include: {
         author: {
           select: { name: true, designation: true },
@@ -113,6 +125,30 @@ export async function getPublishedBlogBySlug(slug: string) {
   } catch (error) {
     console.error("Failed to fetch blog by slug:", error);
     return null;
+  }
+}
+
+export async function getRelatedBlogs(excludeId: string, limit = 3) {
+  try {
+    return await prisma.blog.findMany({
+      where: {
+        isPublished: true,
+        id: { not: excludeId },
+      },
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      take: limit,
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        category: true,
+        readTime: true,
+        publishedAt: true,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to fetch related blogs:", error);
+    return [];
   }
 }
 
