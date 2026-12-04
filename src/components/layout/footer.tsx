@@ -20,14 +20,14 @@ export function Footer({ siteSettings }: { siteSettings: any }) {
           {/* Column 1: Brand & Socials (Col 1-4) */}
           <div className="lg:col-span-4 space-y-4 pr-0 lg:pr-6">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="h-14 w-14 rounded-xl bg-white p-1 overflow-hidden shadow-sm border border-slate-200 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <div className="h-14 w-14 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
                 <Image
                   src="/logo.png"
                   alt="Imperial Home Real Estate"
                   width={112}
                   height={112}
                   quality={100}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain mix-blend-multiply"
                 />
               </div>
               <span className="text-2xl font-bold tracking-tight text-slate-900 group-hover:text-accent-600 transition-colors">

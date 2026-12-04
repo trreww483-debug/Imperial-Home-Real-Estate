@@ -76,14 +76,14 @@ export function Header({ siteSettings }: { siteSettings: any }) {
           
           {/* Logo & Brand Identity */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative h-12 w-12 md:h-14 md:w-14 rounded-xl overflow-hidden ring-1 ring-primary-200/80 shadow-xs flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0 bg-white p-1">
+            <div className="relative h-12 w-12 md:h-14 md:w-14 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
               <Image
                 src="/logo.png"
                 alt="Imperial Home Real Estate Logo"
                 width={120}
                 height={120}
                 quality={100}
-                className="h-full w-full object-contain"
+                className="h-full w-full object-contain mix-blend-multiply"
                 priority
               />
             </div>

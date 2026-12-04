@@ -102,7 +102,7 @@ export function Sidebar({ role, user, children }: SidebarProps) {
 
         {/* Brand Logo in Mobile Topbar */}
         <Link href={isRoleAdmin ? "/admin" : "/staff"} className="flex items-center gap-2 group">
-          <div className="h-9 w-9 rounded-lg bg-white p-0.5 overflow-hidden shadow-xs border border-primary-700/60 flex items-center justify-center shrink-0">
+          <div className="h-9 w-9 rounded-lg bg-white p-0.5 overflow-hidden flex items-center justify-center shrink-0">
             <Image
               src="/logo.png"
               alt="Imperial Home Real Estate"
@@ -174,7 +174,7 @@ export function Sidebar({ role, user, children }: SidebarProps) {
           </button>
 
           <Link href="/" className="shrink-0 group flex flex-col items-center">
-            <div className="h-16 w-16 rounded-2xl bg-white p-1.5 overflow-hidden shadow-md border border-primary-700/60 flex items-center justify-center group-hover:scale-105 transition-all duration-200">
+            <div className="h-16 w-16 rounded-2xl bg-white p-1.5 overflow-hidden flex items-center justify-center group-hover:scale-105 transition-all duration-200">
               <Image
                 src="/logo.png"
                 alt="Imperial Home Real Estate"

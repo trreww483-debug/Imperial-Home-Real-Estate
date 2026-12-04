@@ -55,14 +55,14 @@ export default async function AboutPage() {
         </div>
         
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mx-auto flex h-32 w-32 md:h-36 md:w-36 items-center justify-center mb-8 rounded-3xl bg-white p-2.5 overflow-hidden shadow-xl border border-primary-200/60">
+          <div className="mx-auto flex h-32 w-32 md:h-36 md:w-36 items-center justify-center mb-8">
             <Image
               src="/logo.png"
               alt="Imperial Home Real Estate Logo"
               width={240}
               height={240}
               quality={100}
-              className="h-full w-full object-contain"
+              className="h-full w-full object-contain mix-blend-multiply"
             />
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-primary-900 sm:text-6xl mb-6">

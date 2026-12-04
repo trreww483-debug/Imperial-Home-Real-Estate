@@ -67,7 +67,7 @@ export default function LoginPage() {
               <ArrowLeft className="h-5 w-5" />
               <span className="font-medium">Back to website</span>
             </Link>
-            <div className="h-14 w-14 rounded-2xl bg-white p-1.5 shadow-lg overflow-hidden flex items-center justify-center">
+            <div className="h-14 w-14 rounded-2xl bg-white p-1.5 overflow-hidden flex items-center justify-center">
               <Image
                 src="/logo.png"
                 alt="Imperial Home Real Estate Logo"
@@ -102,7 +102,7 @@ export default function LoginPage() {
           {/* Header */}
           <div className="mb-10 text-center lg:text-left">
             <div className="lg:hidden flex justify-center mb-6">
-              <div className="h-24 w-24 rounded-2xl bg-white p-2 overflow-hidden shadow-md border border-primary-200/60 flex items-center justify-center">
+              <div className="h-24 w-24 rounded-2xl bg-white p-2 overflow-hidden flex items-center justify-center">
                 <Image
                   src="/logo.png"
                   alt="Imperial Home Real Estate Logo"
